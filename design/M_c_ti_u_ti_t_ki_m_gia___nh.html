@@ -164,7 +164,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </a>
         <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary">Mục tiêu tiết kiệm</h1>
       </div>
-      <button type="button" class="shrink-0 px-3 py-1.5 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-md">Tạo mục tiêu</button>
+      <button type="button" onclick="openCreateGoalModal()" class="shrink-0 px-3 py-1.5 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-md">Tạo mục tiêu</button>
     </header>
 
     <!-- Main Content -->
@@ -179,7 +179,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Goal 1: Travel -->
-      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 flex flex-col gap-3 shadow-sm">
+      <article class="goal-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 flex flex-col gap-3 shadow-sm">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-success-container text-on-success-container shrink-0">
@@ -187,7 +187,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </span>
             <div>
               <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-secondary">Quỹ du lịch Đà Nẵng</h2>
-              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hạn: 30/06/2027</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Từ 01/01/2027 · Đến 30/06/2027</p>
             </div>
           </div>
           <span class="shrink-0 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums">62,5%</span>
@@ -200,13 +200,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
           <div class="h-full rounded-full bg-success" style="width: 62.5%;"></div>
         </div>
-        <button type="button" onclick="contributeGoal(this)" class="w-full py-2.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-light-surface-container-high transition-colors duration-state-change">
-          Đóng góp ngay (+500.000 đ)
-        </button>
+        <div class="grid grid-cols-[1fr_auto] gap-2">
+          <button type="button" data-contribution="500000" onclick="contributeGoal(this)" class="py-2.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-light-surface-container-high transition-colors duration-state-change">Đóng góp (+500.000 đ)</button>
+          <button type="button" onclick="editGoalContribution(this)" aria-label="Chỉnh sửa khoản đóng góp" class="px-3 rounded-md border border-light-outline-variant text-light-secondary bg-white"><span class="material-symbols-outlined text-title-md">edit</span></button>
+        </div>
       </article>
 
       <!-- Goal 2: Emergency Fund -->
-      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 flex flex-col gap-3 shadow-sm">
+      <article class="goal-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 flex flex-col gap-3 shadow-sm">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-secondary-container text-light-secondary shrink-0">
@@ -214,7 +215,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </span>
             <div>
               <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-secondary">Quỹ dự phòng gia đình</h2>
-              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hạn: 31/12/2027</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Từ 01/01/2027 · Đến 31/12/2027</p>
             </div>
           </div>
           <span class="shrink-0 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-secondary font-label text-label-md tabular-nums">80%</span>
@@ -227,13 +228,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
           <div class="h-full rounded-full bg-light-secondary" style="width: 80%;"></div>
         </div>
-        <button type="button" onclick="contributeGoal(this)" class="w-full py-2.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-light-surface-container-high transition-colors duration-state-change">
-          Đóng góp ngay (+500.000 đ)
-        </button>
+        <div class="grid grid-cols-[1fr_auto] gap-2">
+          <button type="button" data-contribution="500000" onclick="contributeGoal(this)" class="py-2.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-light-surface-container-high transition-colors duration-state-change">Đóng góp (+500.000 đ)</button>
+          <button type="button" onclick="editGoalContribution(this)" aria-label="Chỉnh sửa khoản đóng góp" class="px-3 rounded-md border border-light-outline-variant text-light-secondary bg-white"><span class="material-symbols-outlined text-title-md">edit</span></button>
+        </div>
       </article>
 
       <!-- Goal 3: Education -->
-      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 flex flex-col gap-3 shadow-sm">
+      <article class="goal-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 flex flex-col gap-3 shadow-sm">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-3">
             <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-tertiary-container text-light-on-tertiary-container shrink-0">
@@ -241,7 +243,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </span>
             <div>
               <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-secondary">Quỹ học tập Bảo Ngọc</h2>
-              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hạn: 01/09/2027</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Từ 01/03/2027 · Đến 01/09/2027</p>
             </div>
           </div>
           <span class="shrink-0 px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-md tabular-nums">45%</span>
@@ -254,12 +256,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
           <div class="h-full rounded-full bg-warning" style="width: 45%;"></div>
         </div>
-        <button type="button" onclick="contributeGoal(this)" class="w-full py-2.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-light-surface-container-high transition-colors duration-state-change">
-          Đóng góp ngay (+500.000 đ)
-        </button>
+        <div class="grid grid-cols-[1fr_auto] gap-2">
+          <button type="button" data-contribution="500000" onclick="contributeGoal(this)" class="py-2.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-light-surface-container-high transition-colors duration-state-change">Đóng góp (+500.000 đ)</button>
+          <button type="button" onclick="editGoalContribution(this)" aria-label="Chỉnh sửa khoản đóng góp" class="px-3 rounded-md border border-light-outline-variant text-light-secondary bg-white"><span class="material-symbols-outlined text-title-md">edit</span></button>
+        </div>
       </article>
 
     </main>
+
+    <div id="goalModal" class="hidden fixed inset-0 z-50 bg-navy/40 px-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle">
+      <div class="w-full max-w-md rounded-xl bg-white p-5 shadow-xl flex flex-col gap-4">
+        <div class="flex items-center justify-between"><h2 id="goalModalTitle" class="font-headline text-headline-md text-light-secondary">Tạo mục tiêu tiết kiệm</h2><button type="button" onclick="closeGoalModal()" class="w-8 h-8 rounded-full bg-light-surface-container-low text-light-secondary" aria-label="Đóng">✕</button></div>
+        <form id="goalForm" class="flex flex-col gap-3" onsubmit="saveGoal(event)">
+          <label class="font-label text-label-md text-light-secondary">Tên mục tiêu</label><input id="goalName" required maxlength="60" placeholder="Ví dụ: Quỹ du lịch Đà Nẵng" class="w-full rounded-md border-light-outline-variant text-sm">
+          <label class="font-label text-label-md text-light-secondary">Nhóm mục tiêu</label><select id="goalCategory" class="w-full rounded-md border-light-outline-variant text-sm"><option>Du lịch</option><option>Giáo dục</option><option>Quỹ dự phòng</option><option>Khác</option></select>
+          <label class="font-label text-label-md text-light-secondary">Số tiền mục tiêu (VNĐ)</label><input id="goalTarget" type="number" min="1" step="1000" required placeholder="20.000.000" class="w-full rounded-md border-light-outline-variant text-sm">
+          <div class="grid grid-cols-2 gap-3"><div class="flex flex-col gap-1"><label class="font-label text-label-md text-light-secondary">Ngày bắt đầu</label><input id="goalStart" type="date" required class="w-full rounded-md border-light-outline-variant text-sm"></div><div class="flex flex-col gap-1"><label class="font-label text-label-md text-light-secondary">Ngày kết thúc</label><input id="goalEnd" type="date" required class="w-full rounded-md border-light-outline-variant text-sm"></div></div>
+          <p id="goalDateError" class="hidden text-xs text-red-600">Ngày kết thúc phải sau ngày bắt đầu.</p>
+          <label class="font-label text-label-md text-light-secondary">Khoản đóng góp mặc định cho hũ này (VNĐ)</label><input id="goalContribution" type="number" min="1" step="1000" required value="500000" class="w-full rounded-md border-light-outline-variant text-sm">
+          <div class="flex gap-2 pt-2"><button type="button" onclick="closeGoalModal()" class="flex-1 py-2.5 rounded-md border border-light-outline-variant text-light-secondary font-label text-label-md">Hủy</button><button type="submit" class="flex-1 py-2.5 rounded-md bg-light-primary-container text-white font-label text-label-md">Lưu mục tiêu</button></div>
+        </form>
+      </div>
+    </div>
 
     <!-- Fixed Bottom Navigation (5 items) -->
     <nav aria-label="Điều hướng chính" class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant">
@@ -290,11 +308,63 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <script>
+    function formatVND(value) { return new Intl.NumberFormat('vi-VN').format(Number(value) || 0) + ' đ'; }
+    function openCreateGoalModal() {
+      document.getElementById('goalForm').reset();
+      document.getElementById('goalModalTitle').textContent = 'Tạo mục tiêu tiết kiệm';
+      document.getElementById('goalContribution').value = 500000;
+      document.getElementById('goalDateError').classList.add('hidden');
+      document.getElementById('goalModal').classList.remove('hidden');
+    }
+    function closeGoalModal() { document.getElementById('goalModal').classList.add('hidden'); }
+    function editGoalContribution(btn) {
+      const target = btn.closest('.goal-card').querySelector('[data-contribution]');
+      const value = prompt('Nhập khoản đóng góp cho riêng hũ này (VNĐ):', target.dataset.contribution);
+      if (value === null) return;
+      const amount = Number(value);
+      if (!Number.isFinite(amount) || amount <= 0) { alert('Vui lòng nhập số tiền lớn hơn 0.'); return; }
+      target.dataset.contribution = amount;
+      target.textContent = 'Đóng góp (+' + formatVND(amount) + ')';
+      target.classList.remove('bg-success-container', 'text-on-success-container');
+      target.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container');
+    }
     function contributeGoal(btn) {
-      btn.textContent = 'Đã đóng góp +500.000 đ!';
+      const amount = Number(btn.dataset.contribution || 0);
+      const card = btn.closest('.goal-card');
+      const current = card.querySelector('[data-current]');
+      if (current) {
+        const updated = Number(current.dataset.current || 0) + amount;
+        current.dataset.current = updated;
+        current.textContent = formatVND(updated).replace(' đ', ' VNĐ');
+      }
+      btn.textContent = 'Đã đóng góp +' + formatVND(amount);
       btn.classList.remove('bg-light-secondary-container', 'text-light-on-secondary-container');
       btn.classList.add('bg-success-container', 'text-on-success-container');
     }
+    function saveGoal(event) {
+      event.preventDefault();
+      const name = document.getElementById('goalName').value.trim();
+      const target = Number(document.getElementById('goalTarget').value);
+      const start = document.getElementById('goalStart').value;
+      const end = document.getElementById('goalEnd').value;
+      const contribution = Number(document.getElementById('goalContribution').value);
+      const error = document.getElementById('goalDateError');
+      if (new Date(end) <= new Date(start)) { error.classList.remove('hidden'); return; }
+      if (!name || target <= 0 || contribution <= 0) return;
+      const date = v => new Date(v + 'T00:00:00').toLocaleDateString('vi-VN');
+      const card = document.createElement('article');
+      card.className = 'goal-card bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 flex flex-col gap-3 shadow-sm';
+      card.innerHTML = `<div class="flex items-center justify-between gap-2"><div class="flex items-center gap-3"><span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-secondary-container text-light-secondary shrink-0"><span class="material-symbols-outlined text-title-md">savings</span></span><div><h2 class="font-title text-title-md text-light-secondary"></h2><p class="font-body text-body-sm text-light-on-surface-variant"></p></div></div><span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-secondary font-label text-label-md">0%</span></div><div class="flex items-center justify-between"><span data-current="0" class="font-label text-label-lg text-light-secondary tabular-nums">0 VNĐ</span><span class="font-body text-body-sm text-light-on-surface-variant">Mục tiêu ${formatVND(target)}</span></div><div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden"><div class="h-full rounded-full bg-light-secondary" style="width:0%"></div></div><div class="grid grid-cols-[1fr_auto] gap-2"><button type="button" data-contribution="${contribution}" onclick="contributeGoal(this)" class="py-2.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Đóng góp (+${formatVND(contribution)})</button><button type="button" onclick="editGoalContribution(this)" aria-label="Chỉnh sửa khoản đóng góp" class="px-3 rounded-md border border-light-outline-variant text-light-secondary bg-white"><span class="material-symbols-outlined text-title-md">edit</span></button></div>`;
+      card.querySelector('h2').textContent = name;
+      card.querySelector('p').textContent = 'Từ ' + date(start) + ' · Đến ' + date(end);
+      document.querySelector('main').appendChild(card);
+      closeGoalModal();
+    }
+    document.querySelectorAll('.goal-card').forEach((card, i) => {
+      const values = [12500000, 40000000, 9000000];
+      const amount = card.querySelector('.font-label.text-label-lg.tabular-nums');
+      if (amount) { amount.dataset.current = values[i]; amount.setAttribute('data-current', values[i]); }
+    });
   </script>
 
 
