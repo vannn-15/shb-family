@@ -88,7 +88,6 @@
       </div>
       <p id="emptyHistory" class="hidden text-center text-xs text-slate-400 py-5">Không có giao dịch trong mục này.</p>
     </section>
-
     <p class="text-[11px] text-center text-slate-400 px-4">Đây là giao diện mô phỏng phục vụ trình diễn SHB FAMILY+. Không kết nối tài khoản ngân hàng và không thực hiện giao dịch tiền thật.</p>
   </main>
 
@@ -100,10 +99,11 @@
     <a href="../profile/CaNhanCaiDat.html" class="flex flex-col items-center justify-center gap-1 text-slate-500"><span class="material-symbols-outlined">person</span><span class="text-[10px]">Cá nhân</span></a>
   </div></nav>
 </div>
-
 <div id="toast" class="hidden fixed top-4 left-4 right-4 z-50 max-w-md mx-auto rounded-xl bg-slate-900 text-white text-sm px-4 py-3 shadow-lg"></div>
 
 <script>
+(() => {
+  'use strict';
   const STORAGE_KEY='shbFamilyPlus_danangFund';
   let balance=12500000,target=20000000;
   const money=value=>new Intl.NumberFormat('vi-VN').format(value);
@@ -112,8 +112,8 @@
   function readStoredFund(){
     try{
       const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
-      if(saved&&Number.isFinite(saved.current)&&Number.isFinite(saved.target)){
-        balance=Math.max(0,saved.current);target=Math.max(1,saved.target);
+      if(saved&&Number.isFinite(Number(saved.current))&&Number.isFinite(Number(saved.target))){
+        balance=Math.max(0,Number(saved.current));target=Math.max(1,Number(saved.target));
       }
     }catch(error){console.warn('Không đọc được dữ liệu quỹ:',error);}
   }
@@ -139,7 +139,8 @@
   function addHistory(type,title,amount,description){
     const row=document.createElement('div');row.className='history-item flex items-center justify-between py-3';row.dataset.type=type;
     const left=document.createElement('div');left.className='flex items-center gap-3';
-    const iconWrap=document.createElement('span');iconWrap.className=type==='in'?'w-9 h-9 rounded-full bg-green-100 text-green-700 flex items-center justify-center':'w-9 h-9 rounded-full bg-red-100 text-red-700 flex items-center justify-center';
+    const iconWrap=document.createElement('span');
+    iconWrap.className=type==='in'?'w-9 h-9 rounded-full bg-green-100 text-green-700 flex items-center justify-center':'w-9 h-9 rounded-full bg-red-100 text-red-700 flex items-center justify-center';
     const icon=document.createElement('span');icon.className='material-symbols-outlined';icon.textContent=type==='in'?'south_west':'north_east';iconWrap.appendChild(icon);
     const info=document.createElement('div');const titleEl=document.createElement('p');titleEl.className='text-xs font-semibold';titleEl.textContent=title;
     const desc=document.createElement('p');desc.className='text-[10px] text-slate-500';desc.textContent=description+' · '+today();info.append(titleEl,desc);left.append(iconWrap,info);
@@ -179,10 +180,13 @@
     const destination=document.getElementById('destination').value;
     const note=document.getElementById('withdrawNote').value.trim()||'Rút tiền từ quỹ';
     if(!confirm('Xác nhận mô phỏng rút '+money(amount)+' đ về '+destination+'?'))return;
-    balance-=amount;renderBalance();addHistory('out',note,amount,destination);document.getElementById('withdrawAmount').value='';document.getElementById('withdrawNote').value='';showToast('Đã mô phỏng rút '+money(amount)+' đ thành công.');
+    balance-=amount;renderBalance();addHistory('out',note,amount,destination);
+    document.getElementById('withdrawAmount').value='';document.getElementById('withdrawNote').value='';
+    showToast('Đã mô phỏng rút '+money(amount)+' đ thành công.');
   });
   document.querySelectorAll('.history-filter').forEach(btn=>btn.addEventListener('click',()=>applyHistoryFilter(btn.dataset.filter)));
   readStoredFund();renderBalance();applyHistoryFilter('all');
+})();
 </script>
 </body>
 </html>
