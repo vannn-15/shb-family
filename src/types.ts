@@ -60,6 +60,9 @@ export interface SavingsGoal {
   target: number;
   icon: string;
   tone: 'success' | 'secondary' | 'warning';
+  contributionAmount?: number;
+startDate?: string;
+endDate?: string;
 }
 
 export interface TransactionItem {
