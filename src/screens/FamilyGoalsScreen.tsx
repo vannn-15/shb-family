@@ -5,12 +5,9 @@ import { formatVND, useAppState } from '../context/AppStateContext';
 
 type GoalFilter = 'Tất cả' | 'Du lịch' | 'Giáo dục' | 'Quỹ dự phòng';
 
-const getToday = () => {
-  const date = new Date();
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
+const today = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 
 const formatDate = (value: string) => {
@@ -22,25 +19,24 @@ const formatDate = (value: string) => {
 export const FamilyGoalsScreen: React.FC = () => {
   const { goals, contributeToGoal, createGoal } = useAppState();
 
-  // FILTER
   const [filter, setFilter] = useState<GoalFilter>('Tất cả');
-
-  // CONTRIBUTION SETTINGS - EACH GOAL HAS ITS OWN AMOUNT
-  const [contributionAmounts, setContributionAmounts] = useState<Record<string, number>>({});
   const [contributedIds, setContributedIds] = useState<Record<string, boolean>>({});
-  const [contributedAmounts, setContributedAmounts] = useState<Record<string, number>>({});
 
-  // CREATE GOAL
+  // Mức đóng góp mô phỏng theo từng hũ
+  const [contributionById, setContributionById] = useState<Record<string, number>>({});
+  const [contributionByTitle, setContributionByTitle] = useState<Record<string, number>>({});
+
+  // Form tạo mục tiêu
   const [createOpen, setCreateOpen] = useState(false);
   const [newTitle, setNewTitle] = useState('');
   const [newCategory, setNewCategory] = useState<'Du lịch' | 'Giáo dục' | 'Quỹ dự phòng'>('Du lịch');
   const [newTarget, setNewTarget] = useState('15000000');
   const [newContribution, setNewContribution] = useState('500000');
-  const [newStartDate, setNewStartDate] = useState(getToday());
+  const [newStartDate, setNewStartDate] = useState(today());
   const [newEndDate, setNewEndDate] = useState('');
   const [dateError, setDateError] = useState('');
 
-  // EDIT CONTRIBUTION
+  // Form chỉnh sửa khoản đóng góp
   const [editOpen, setEditOpen] = useState(false);
   const [selectedGoalId, setSelectedGoalId] = useState<string | null>(null);
   const [editAmount, setEditAmount] = useState('');
@@ -48,25 +44,27 @@ export const FamilyGoalsScreen: React.FC = () => {
   const visibleGoals =
     filter === 'Tất cả'
       ? goals
-      : goals.filter((goal) => goal.category === filter);
+      : goals.filter((g) => g.category === filter);
 
-  // GET INDIVIDUAL CONTRIBUTION AMOUNT
-  const getContribution = (goalId: string) => {
-    return contributionAmounts[goalId] ?? 500000;
+  const getContribution = (goal: { id: string; title: string }) => {
+    return (
+      contributionById[goal.id] ??
+      contributionByTitle[goal.title] ??
+      500000
+    );
   };
 
-  // CONTRIBUTE TO A GOAL
+  // Đóng góp theo mức tiền riêng của từng hũ
   const handleContribute = (goalId: string) => {
-    const amount = getContribution(goalId);
+    const goal = goals.find((g) => g.id === goalId);
+    if (!goal) return;
 
-    if (!Number.isFinite(amount) || amount <= 0) {
-      alert('Khoản đóng góp không hợp lệ.');
+    const amount = getContribution(goal);
+
+    if (amount <= 0 || !Number.isFinite(amount)) {
+      alert('Vui lòng chọn khoản đóng góp hợp lệ.');
       return;
     }
-
-    const goal = goals.find((item) => item.id === goalId);
-
-    if (!goal) return;
 
     if (goal.saved >= goal.target) {
       alert('Mục tiêu này đã hoàn thành!');
@@ -75,11 +73,9 @@ export const FamilyGoalsScreen: React.FC = () => {
 
     const actualAmount = Math.min(amount, goal.target - goal.saved);
 
-    const confirmed = window.confirm(
-      `Bạn có muốn đóng góp ${formatVND(actualAmount)} vào "${goal.title}" không?`
-    );
-
-    if (!confirmed) return;
+    if (!window.confirm(`Xác nhận đóng góp ${formatVND(actualAmount)} vào "${goal.title}"?`)) {
+      return;
+    }
 
     contributeToGoal(goalId, actualAmount);
 
@@ -87,34 +83,29 @@ export const FamilyGoalsScreen: React.FC = () => {
       ...prev,
       [goalId]: true,
     }));
-
-    setContributedAmounts((prev) => ({
-      ...prev,
-      [goalId]: actualAmount,
-    }));
   };
 
-  // OPEN EDIT CONTRIBUTION MODAL
-  const openEditModal = (goalId: string) => {
-    setSelectedGoalId(goalId);
-    setEditAmount(String(getContribution(goalId)));
+  // Mở form chỉnh sửa
+  const openEditModal = (goal: { id: string; title: string }) => {
+    setSelectedGoalId(goal.id);
+    setEditAmount(String(getContribution(goal)));
     setEditOpen(true);
   };
 
-  // SAVE INDIVIDUAL CONTRIBUTION
+  // Lưu mức đóng góp mô phỏng
   const handleEditContribution = (e: React.FormEvent) => {
     e.preventDefault();
 
     const amount = Number(editAmount);
 
     if (!Number.isFinite(amount) || amount <= 0) {
-      alert('Vui lòng nhập khoản đóng góp hợp lệ.');
+      alert('Vui lòng nhập số tiền lớn hơn 0.');
       return;
     }
 
     if (!selectedGoalId) return;
 
-    setContributionAmounts((prev) => ({
+    setContributionById((prev) => ({
       ...prev,
       [selectedGoalId]: amount,
     }));
@@ -126,22 +117,21 @@ export const FamilyGoalsScreen: React.FC = () => {
 
     setEditOpen(false);
     setSelectedGoalId(null);
-    setEditAmount('');
   };
 
-  // OPEN CREATE MODAL
+  // Mở form tạo hũ
   const openCreateModal = () => {
     setNewTitle('');
     setNewCategory('Du lịch');
     setNewTarget('15000000');
     setNewContribution('500000');
-    setNewStartDate(getToday());
+    setNewStartDate(today());
     setNewEndDate('');
     setDateError('');
     setCreateOpen(true);
   };
 
-  // CREATE NEW GOAL
+  // Tạo mục tiêu
   const handleCreateGoal = (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -164,7 +154,7 @@ export const FamilyGoalsScreen: React.FC = () => {
     }
 
     if (!newStartDate || !newEndDate) {
-      setDateError('Vui lòng chọn đầy đủ ngày bắt đầu và ngày kết thúc.');
+      setDateError('Vui lòng chọn ngày bắt đầu và ngày kết thúc.');
       return;
     }
 
@@ -173,15 +163,13 @@ export const FamilyGoalsScreen: React.FC = () => {
       return;
     }
 
-    setDateError('');
-
-    const deadline = `Từ ${formatDate(newStartDate)} đến ${formatDate(newEndDate)}`;
+    const title = newTitle.trim();
 
     createGoal({
-      title: newTitle.trim(),
+      title,
       category: newCategory,
       subtitle: newCategory,
-      deadline,
+      deadline: `Hạn: ${formatDate(newEndDate)}`,
       saved: 0,
       target: targetNum,
       icon:
@@ -198,17 +186,14 @@ export const FamilyGoalsScreen: React.FC = () => {
             : 'secondary',
     });
 
-    // CLOSE AND RESET FORM
+    // Gắn khoản đóng góp vào hũ mới bằng tên trong bản demo
+    setContributionByTitle((prev) => ({
+      ...prev,
+      [title]: contributionNum,
+    }));
+
     setCreateOpen(false);
     setNewTitle('');
-    setNewTarget('15000000');
-    setNewContribution('500000');
-    setNewStartDate(getToday());
-    setNewEndDate('');
-
-    // Note: contribution is associated with each goal separately.
-    // The context-generated goal ID is needed to persist this setting.
-    // Existing goals default to 500,000 until individually edited.
   };
 
   return (
@@ -232,7 +217,7 @@ export const FamilyGoalsScreen: React.FC = () => {
 
       <main className="flex-1 px-4 md:px-6 pt-4 pb-6 flex flex-col gap-5">
 
-        {/* CATEGORY FILTER */}
+        {/* FILTER */}
         <section
           aria-label="Nhóm mục tiêu"
           className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar"
@@ -253,17 +238,13 @@ export const FamilyGoalsScreen: React.FC = () => {
           ))}
         </section>
 
-        {/* GOAL LIST */}
+        {/* GOALS */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
           {visibleGoals.map((goal) => {
             const pct = goal.target > 0
               ? Math.min(100, (goal.saved / goal.target) * 100)
               : 0;
-
-            const contribution = getContribution(goal.id);
-            const contributed = contributedIds[goal.id];
-            const isCompleted = goal.saved >= goal.target;
 
             const iconBoxClass =
               goal.tone === 'success'
@@ -279,25 +260,25 @@ export const FamilyGoalsScreen: React.FC = () => {
                   ? 'bg-warning'
                   : 'bg-light-secondary';
 
+            const contributed = contributedIds[goal.id];
+            const contribution = getContribution(goal);
+            const completed = goal.saved >= goal.target;
+
             return (
               <article
                 key={goal.id}
                 className="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 flex flex-col justify-between gap-3 shadow-sm"
               >
 
-                {/* GOAL NAME AND DEADLINE */}
+                {/* NAME AND DEADLINE */}
                 <div className="flex items-center justify-between gap-2">
 
                   <div className="flex items-center gap-3 min-w-0">
-
-                    <span
-                      className={`inline-flex items-center justify-center w-10 h-10 rounded-md shrink-0 ${iconBoxClass}`}
-                    >
+                    <span className={`inline-flex items-center justify-center w-10 h-10 rounded-md shrink-0 ${iconBoxClass}`}>
                       <MaterialIcon name={goal.icon} className="text-title-md" />
                     </span>
 
                     <div className="min-w-0">
-
                       <h2 className="font-title text-title-md text-light-secondary truncate">
                         {goal.title}
                       </h2>
@@ -305,25 +286,18 @@ export const FamilyGoalsScreen: React.FC = () => {
                       <p className="font-body text-body-sm text-light-on-surface-variant">
                         {goal.deadline}
                       </p>
-
                     </div>
                   </div>
 
-                  <span
-                    className={`shrink-0 px-2.5 py-1 rounded-full font-label text-label-md tabular-nums ${iconBoxClass}`}
-                  >
-                    {pct.toLocaleString('vi-VN', {
-                      maximumFractionDigits: 1,
-                    })}%
+                  <span className={`shrink-0 px-2.5 py-1 rounded-full font-label text-label-md tabular-nums ${iconBoxClass}`}>
+                    {pct.toLocaleString('vi-VN', { maximumFractionDigits: 1 })}%
                   </span>
-
                 </div>
 
-                {/* SAVED AMOUNT */}
+                {/* AMOUNT AND PROGRESS */}
                 <div className="flex flex-col gap-2">
 
                   <div className="flex items-center justify-between gap-2">
-
                     <span className="font-label text-label-lg text-light-secondary tabular-nums">
                       {formatVND(goal.saved)}
                     </span>
@@ -331,65 +305,56 @@ export const FamilyGoalsScreen: React.FC = () => {
                     <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
                       Mục tiêu {formatVND(goal.target)}
                     </span>
-
                   </div>
 
-                  {/* PROGRESS BAR */}
                   <div className="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
-
                     <div
                       className={`h-full rounded-full transition-all duration-300 ${barClass}`}
                       style={{ width: `${pct}%` }}
                     />
-
                   </div>
-
                 </div>
 
-                {/* CONTRIBUTION AND EDIT BUTTON */}
+                {/* CONTRIBUTION AND EDIT */}
                 <div className="flex items-center gap-2">
 
                   <button
                     type="button"
-                    disabled={isCompleted}
+                    disabled={completed}
                     onClick={() => handleContribute(goal.id)}
-                    className={`flex-1 py-2.5 rounded-md font-label text-label-md transition-colors ${
-                      isCompleted
+                    className={`flex-1 min-w-0 py-2.5 rounded-md font-label text-label-md transition-colors ${
+                      completed
                         ? 'bg-success-container text-on-success-container opacity-70 cursor-not-allowed'
                         : contributed
                           ? 'bg-success-container text-on-success-container'
                           : 'bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-container-high'
                     }`}
                   >
-                    {isCompleted
+                    {completed
                       ? 'Đã hoàn thành mục tiêu'
                       : contributed
-                        ? `Đã đóng góp +${formatVND(contributedAmounts[goal.id] ?? contribution)} đ!`
+                        ? 'Đã đóng góp!'
                         : `Đóng góp ngay (+${formatVND(contribution)} đ)`}
                   </button>
 
                   <button
                     type="button"
-                    onClick={() => openEditModal(goal.id)}
+                    onClick={() => openEditModal(goal)}
                     title="Chỉnh sửa khoản đóng góp"
                     aria-label={`Chỉnh sửa khoản đóng góp cho ${goal.title}`}
-                    className="shrink-0 w-10 h-10 flex items-center justify-center rounded-md border border-light-outline-variant text-light-secondary bg-white hover:bg-light-surface-container-low transition-colors"
+                    className="w-10 h-10 shrink-0 flex items-center justify-center rounded-md border border-light-outline-variant text-light-secondary hover:bg-light-surface-container-low transition-colors"
                   >
                     <MaterialIcon name="edit" className="text-title-md" />
                   </button>
 
                 </div>
-
               </article>
             );
           })}
 
           {visibleGoals.length === 0 && (
             <div className="col-span-full py-10 text-center">
-              <MaterialIcon
-                name="savings"
-                className="text-4xl text-light-outline"
-              />
+              <MaterialIcon name="savings" className="text-4xl text-light-outline" />
               <p className="mt-2 text-sm text-light-on-surface-variant">
                 Chưa có mục tiêu tiết kiệm trong nhóm này.
               </p>
@@ -397,7 +362,6 @@ export const FamilyGoalsScreen: React.FC = () => {
           )}
 
         </div>
-
       </main>
 
       {/* CREATE GOAL MODAL */}
@@ -409,9 +373,7 @@ export const FamilyGoalsScreen: React.FC = () => {
       >
         <form onSubmit={handleCreateGoal} className="flex flex-col gap-3">
 
-          {/* GOAL NAME */}
           <div className="flex flex-col gap-1.5">
-
             <label className="font-label text-label-md text-light-secondary">
               Tên mục tiêu
             </label>
@@ -425,55 +387,66 @@ export const FamilyGoalsScreen: React.FC = () => {
               onChange={(e) => setNewTitle(e.target.value)}
               className="w-full px-3 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface"
             />
-
           </div>
 
-          {/* CATEGORY AND TARGET */}
           <div className="grid grid-cols-2 gap-3">
 
             <div className="flex flex-col gap-1.5">
-
               <label className="font-label text-label-md text-light-secondary">
                 Nhóm mục tiêu
               </label>
 
               <select
                 value={newCategory}
-                onChange={(e) =>
-                  setNewCategory(e.target.value as 'Du lịch' | 'Giáo dục' | 'Quỹ dự phòng')
-                }
+                onChange={(e) => setNewCategory(e.target.value as 'Du lịch' | 'Giáo dục' | 'Quỹ dự phòng')}
                 className="w-full px-3 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface"
               >
                 <option value="Du lịch">Du lịch</option>
                 <option value="Giáo dục">Giáo dục</option>
                 <option value="Quỹ dự phòng">Quỹ dự phòng</option>
               </select>
-
             </div>
 
             <div className="flex flex-col gap-1.5">
-
               <label className="font-label text-label-md text-light-secondary">
                 Số tiền mục tiêu (VNĐ)
               </label>
 
               <input
                 type="number"
-                min="1000"
-                step="1000"
+                min="1000000"
+                step="100000"
                 required
                 value={newTarget}
                 onChange={(e) => setNewTarget(e.target.value)}
                 className="w-full px-3 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums"
               />
-
             </div>
+          </div>
 
+          {/* CONTRIBUTION AMOUNT */}
+          <div className="flex flex-col gap-1.5">
+            <label className="font-label text-label-md text-light-secondary">
+              Khoản đóng góp mỗi lần (VNĐ)
+            </label>
+
+            <input
+              type="number"
+              min="1000"
+              step="1000"
+              required
+              value={newContribution}
+              onChange={(e) => setNewContribution(e.target.value)}
+              className="w-full px-3 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums"
+            />
+
+            <p className="text-xs text-light-on-surface-variant">
+              Bạn có thể thiết lập mức đóng góp khác nhau cho từng hũ.
+            </p>
           </div>
 
           {/* START DATE */}
           <div className="flex flex-col gap-1.5">
-
             <label className="font-label text-label-md text-light-secondary">
               Thời gian bắt đầu
             </label>
@@ -489,12 +462,10 @@ export const FamilyGoalsScreen: React.FC = () => {
               }}
               className="w-full px-3 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface"
             />
-
           </div>
 
           {/* END DATE */}
           <div className="flex flex-col gap-1.5">
-
             <label className="font-label text-label-md text-light-secondary">
               Thời gian kết thúc
             </label>
@@ -510,39 +481,13 @@ export const FamilyGoalsScreen: React.FC = () => {
               }}
               className="w-full px-3 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface"
             />
-
           </div>
 
           {dateError && (
-            <p className="text-xs text-red-600">
-              {dateError}
-            </p>
+            <p className="text-xs text-red-600">{dateError}</p>
           )}
 
-          {/* INDIVIDUAL CONTRIBUTION */}
-          <div className="flex flex-col gap-1.5">
-
-            <label className="font-label text-label-md text-light-secondary">
-              Khoản đóng góp cho hũ này (VNĐ)
-            </label>
-
-            <input
-              type="number"
-              min="1000"
-              step="1000"
-              required
-              value={newContribution}
-              onChange={(e) => setNewContribution(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums"
-            />
-
-            <p className="text-xs text-light-on-surface-variant">
-              Mỗi hũ có mức đóng góp riêng. Bạn có thể chỉnh sửa sau khi tạo.
-            </p>
-
-          </div>
-
-          {/* ACTIONS */}
+          {/* BUTTONS */}
           <div className="flex items-center justify-end gap-2 pt-2">
 
             <button
@@ -559,9 +504,7 @@ export const FamilyGoalsScreen: React.FC = () => {
             >
               Tạo mục tiêu
             </button>
-
           </div>
-
         </form>
       </ModalDialog>
 
@@ -572,15 +515,11 @@ export const FamilyGoalsScreen: React.FC = () => {
         title="Chỉnh sửa khoản đóng góp"
         icon="edit"
       >
-        <form
-          onSubmit={handleEditContribution}
-          className="flex flex-col gap-3"
-        >
+        <form onSubmit={handleEditContribution} className="flex flex-col gap-3">
 
           <div className="flex flex-col gap-1.5">
-
             <label className="font-label text-label-md text-light-secondary">
-              Mức đóng góp mới (VNĐ)
+              Khoản đóng góp mới (VNĐ)
             </label>
 
             <input
@@ -594,9 +533,8 @@ export const FamilyGoalsScreen: React.FC = () => {
             />
 
             <p className="text-xs text-light-on-surface-variant">
-              Mức đóng góp chỉ thay đổi cho hũ đang chọn, không ảnh hưởng đến các hũ khác.
+              Thay đổi chỉ áp dụng cho hũ tiết kiệm đang chọn.
             </p>
-
           </div>
 
           <div className="flex items-center justify-end gap-2 pt-2">
@@ -615,9 +553,7 @@ export const FamilyGoalsScreen: React.FC = () => {
             >
               Lưu thay đổi
             </button>
-
           </div>
-
         </form>
       </ModalDialog>
 
