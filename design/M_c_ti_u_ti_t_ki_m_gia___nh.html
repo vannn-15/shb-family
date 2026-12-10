@@ -1,1037 +1,239 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mục tiêu tiết kiệm gia đình — SHB FAMILY+</title>
-
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
-
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
-
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            'shb-red': '#C8102E',
-            'navy': '#0F2547',
-            'success': '#15803D',
-            'warning': '#B45309',
-            'light-primary-container': '#C8102E',
-            'light-secondary': '#0F2547',
-            'light-secondary-container': '#E5EEFF',
-            'light-surface': '#F8FAFC',
-            'light-surface-container-lowest': '#FFFFFF',
-            'light-surface-container-low': '#F1F5F9',
-            'light-outline-variant': '#CBD5E1',
-            'light-on-surface-variant': '#475569'
-          },
-          fontFamily: {
-            headline: ['Plus Jakarta Sans', 'sans-serif'],
-            body: ['Be Vietnam Pro', 'sans-serif']
-          }
-        }
-      }
-    };
+    tailwind.config = { theme: { extend: {
+      colors: {
+        'shb-red':'#C8102E','navy':'#0F2547','light-secondary':'#0F2547',
+        'light-secondary-container':'#E5EEFF','light-surface':'#F8FAFC',
+        'light-outline-variant':'#CBD5E1','light-on-surface-variant':'#475569'
+      },
+      fontFamily:{ headline:['Plus Jakarta Sans','sans-serif'], body:['Be Vietnam Pro','sans-serif'] }
+    }}};
   </script>
-
   <style>
-    * {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: 'Be Vietnam Pro', sans-serif;
-      background: #F1F5F9;
-      color: #0B1C30;
-    }
-
-    .font-headline {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-
-    .goal-card {
-      transition: all .2s ease;
-    }
-
-    .modal-overlay {
-      background: rgba(15, 37, 71, .45);
-      backdrop-filter: blur(3px);
-    }
-
-    .hidden-modal {
-      display: none !important;
-    }
-
-    input, select {
-      outline: none;
-    }
-
-    input:focus, select:focus {
-      border-color: #0F2547 !important;
-      box-shadow: 0 0 0 2px rgba(15,37,71,.08);
-    }
-
-    button:active {
-      transform: scale(.98);
-    }
-
-    .progress-bar {
-      transition: width .35s ease;
-    }
+    *{-webkit-tap-highlight-color:transparent}
+    body{font-family:'Be Vietnam Pro',sans-serif;background:#F1F5F9;color:#0B1C30}
+    .font-headline{font-family:'Plus Jakarta Sans',sans-serif}
+    .goal-card{transition:transform .2s ease,box-shadow .2s ease}
+    .goal-card[data-detail="true"]{cursor:pointer}
+    .goal-card[data-detail="true"]:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(15,37,71,.09)}
+    .modal-overlay{background:rgba(15,37,71,.45);backdrop-filter:blur(3px)}
+    .hidden-modal{display:none!important}
+    input,select{outline:none}
+    input:focus,select:focus{border-color:#0F2547!important;box-shadow:0 0 0 2px rgba(15,37,71,.08)}
+    button:active{transform:scale(.98)}
+    .progress-bar{transition:width .35s ease}
   </style>
 </head>
-
 <body class="antialiased">
-
 <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col pb-24">
-
-  <!-- HEADER -->
   <header class="sticky top-0 z-20 bg-white/95 border-b border-light-outline-variant px-4 py-3 flex items-center justify-between gap-2">
-
     <div class="flex items-center gap-2.5">
-
-      <a href="../family-finance/TaiChinhGiaDinh.html"
-         aria-label="Quay lại"
-         class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white border border-light-outline-variant text-light-secondary">
-
+      <a href="../family-finance/TaiChinhGiaDinh.html" aria-label="Quay lại" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white border border-light-outline-variant text-light-secondary">
         <span class="material-symbols-outlined">arrow_back</span>
       </a>
-
-      <h1 class="font-headline text-lg font-bold text-light-secondary">
-        Mục tiêu tiết kiệm
-      </h1>
-
+      <h1 class="font-headline text-lg font-bold text-light-secondary">Mục tiêu tiết kiệm</h1>
     </div>
-
-    <button onclick="openCreateModal()"
-      class="shrink-0 px-3 py-2 rounded-lg bg-shb-red text-white text-xs font-semibold">
-
-      Tạo mục tiêu
-
-    </button>
-
+    <button type="button" onclick="openCreateModal()" class="shrink-0 px-3 py-2 rounded-lg bg-shb-red text-white text-xs font-semibold">Tạo mục tiêu</button>
   </header>
 
-
-  <!-- MAIN -->
   <main class="flex-1 px-4 pt-4 flex flex-col gap-5">
-
-    <!-- CATEGORY FILTER -->
     <section class="flex items-center gap-2 overflow-x-auto pb-1">
-
-      <button onclick="filterGoals('Tất cả', this)"
-        class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full bg-light-secondary text-white text-xs font-semibold">
-        Tất cả
-      </button>
-
-      <button onclick="filterGoals('Du lịch', this)"
-        class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-light-outline-variant text-light-secondary text-xs font-semibold">
-        Du lịch
-      </button>
-
-      <button onclick="filterGoals('Giáo dục', this)"
-        class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-light-outline-variant text-light-secondary text-xs font-semibold">
-        Giáo dục
-      </button>
-
-      <button onclick="filterGoals('Quỹ dự phòng', this)"
-        class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-light-outline-variant text-light-secondary text-xs font-semibold">
-        Quỹ dự phòng
-      </button>
-
-      <button onclick="filterGoals('Khác', this)"
-        class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-light-outline-variant text-light-secondary text-xs font-semibold">
-        Khác
-      </button>
-
+      <button type="button" onclick="filterGoals('Tất cả',this)" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full bg-light-secondary text-white text-xs font-semibold">Tất cả</button>
+      <button type="button" onclick="filterGoals('Du lịch',this)" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-light-outline-variant text-light-secondary text-xs font-semibold">Du lịch</button>
+      <button type="button" onclick="filterGoals('Giáo dục',this)" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-light-outline-variant text-light-secondary text-xs font-semibold">Giáo dục</button>
+      <button type="button" onclick="filterGoals('Quỹ dự phòng',this)" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-light-outline-variant text-light-secondary text-xs font-semibold">Quỹ dự phòng</button>
+      <button type="button" onclick="filterGoals('Khác',this)" class="filter-btn shrink-0 px-3.5 py-1.5 rounded-full bg-white border border-light-outline-variant text-light-secondary text-xs font-semibold">Khác</button>
     </section>
 
-
-    <!-- GOAL LIST -->
     <section id="goalList" class="flex flex-col gap-4">
-
-      <!-- GOAL 1 -->
-      <article class="goal-card bg-white border border-light-outline-variant rounded-2xl p-4 flex flex-col gap-3 shadow-sm"
-        data-category="Du lịch"
-        data-current="12500000"
-        data-target="20000000"
-        data-contribution="500000">
-
+      <article id="danangGoal" class="goal-card bg-white border border-light-outline-variant rounded-2xl p-4 flex flex-col gap-3 shadow-sm" data-detail="true" data-id="danang" data-category="Du lịch" data-current="12500000" data-target="20000000" data-contribution="500000" role="link" tabindex="0" aria-label="Xem chi tiết Quỹ du lịch Đà Nẵng">
         <div class="flex items-center justify-between gap-2">
-
           <div class="flex items-center gap-3">
-
-            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-green-100 text-green-800 shrink-0">
-              <span class="material-symbols-outlined">flight_takeoff</span>
-            </span>
-
-            <div>
-              <h2 class="font-semibold text-sm text-light-secondary">
-                Quỹ du lịch Đà Nẵng
-              </h2>
-
-              <p class="text-xs text-light-on-surface-variant mt-1">
-                Từ 01/01/2027 · Đến 30/06/2027
-              </p>
-            </div>
-
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-green-100 text-green-800 shrink-0"><span class="material-symbols-outlined">flight_takeoff</span></span>
+            <div><h2 class="font-semibold text-sm text-light-secondary">Quỹ du lịch Đà Nẵng</h2><p class="text-xs text-light-on-surface-variant mt-1">Từ 01/01/2027 · Đến 30/06/2027</p></div>
           </div>
-
-          <span class="goal-percent shrink-0 px-2.5 py-1 rounded-full bg-green-100 text-green-800 text-xs font-bold">
-            62,5%
-          </span>
-
+          <span class="goal-percent shrink-0 px-2.5 py-1 rounded-full bg-green-100 text-green-800 text-xs font-bold">62,5%</span>
         </div>
-
-        <div class="flex items-center justify-between gap-2">
-
-          <span class="current-amount text-sm font-bold text-light-secondary">
-            12.500.000 VNĐ
-          </span>
-
-          <span class="text-xs text-light-on-surface-variant">
-            Mục tiêu 20.000.000 VNĐ
-          </span>
-
-        </div>
-
-        <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
-          <div class="progress-bar h-full rounded-full bg-green-700" style="width:62.5%"></div>
-        </div>
-
+        <div class="flex items-center justify-between gap-2"><span class="current-amount text-sm font-bold text-light-secondary">12.500.000 VNĐ</span><span class="text-xs text-light-on-surface-variant">Mục tiêu 20.000.000 VNĐ</span></div>
+        <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden"><div class="progress-bar h-full rounded-full bg-green-700" style="width:62.5%"></div></div>
+        <p class="text-[11px] text-slate-400 flex items-center gap-1"><span class="material-symbols-outlined text-sm">touch_app</span> Chạm vào quỹ để xem chi tiết</p>
         <div class="grid grid-cols-[1fr_auto] gap-2">
-
-          <button onclick="contributeGoal(this)"
-            class="contribute-btn py-2.5 rounded-lg bg-light-secondary-container text-light-secondary font-semibold text-xs">
-            Đóng góp (+500.000 đ)
-          </button>
-
-          <button onclick="editContribution(this)"
-            aria-label="Chỉnh sửa khoản đóng góp"
-            class="px-3 rounded-lg border border-light-outline-variant text-light-secondary bg-white">
-
-            <span class="material-symbols-outlined text-lg">edit</span>
-
-          </button>
-
+          <button type="button" onclick="contributeGoal(this)" class="contribute-btn py-2.5 rounded-lg bg-light-secondary-container text-light-secondary font-semibold text-xs">Đóng góp (+500.000 đ)</button>
+          <button type="button" onclick="editContribution(this)" aria-label="Chỉnh sửa khoản đóng góp" class="px-3 rounded-lg border border-light-outline-variant text-light-secondary bg-white"><span class="material-symbols-outlined text-lg">edit</span></button>
         </div>
-
       </article>
 
-
-      <!-- GOAL 2 -->
-      <article class="goal-card bg-white border border-light-outline-variant rounded-2xl p-4 flex flex-col gap-3 shadow-sm"
-        data-category="Quỹ dự phòng"
-        data-current="40000000"
-        data-target="50000000"
-        data-contribution="1000000">
-
-        <div class="flex items-center justify-between gap-2">
-
-          <div class="flex items-center gap-3">
-
-            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-blue-100 text-blue-800 shrink-0">
-              <span class="material-symbols-outlined">shield</span>
-            </span>
-
-            <div>
-              <h2 class="font-semibold text-sm text-light-secondary">
-                Quỹ dự phòng gia đình
-              </h2>
-
-              <p class="text-xs text-light-on-surface-variant mt-1">
-                Từ 01/01/2027 · Đến 31/12/2027
-              </p>
-            </div>
-
-          </div>
-
-          <span class="goal-percent shrink-0 px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">
-            80%
-          </span>
-
-        </div>
-
-        <div class="flex items-center justify-between gap-2">
-
-          <span class="current-amount text-sm font-bold text-light-secondary">
-            40.000.000 VNĐ
-          </span>
-
-          <span class="text-xs text-light-on-surface-variant">
-            Mục tiêu 50.000.000 VNĐ
-          </span>
-
-        </div>
-
-        <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
-          <div class="progress-bar h-full rounded-full bg-light-secondary" style="width:80%"></div>
-        </div>
-
-        <div class="grid grid-cols-[1fr_auto] gap-2">
-
-          <button onclick="contributeGoal(this)"
-            class="contribute-btn py-2.5 rounded-lg bg-light-secondary-container text-light-secondary font-semibold text-xs">
-            Đóng góp (+1.000.000 đ)
-          </button>
-
-          <button onclick="editContribution(this)"
-            aria-label="Chỉnh sửa khoản đóng góp"
-            class="px-3 rounded-lg border border-light-outline-variant text-light-secondary bg-white">
-
-            <span class="material-symbols-outlined text-lg">edit</span>
-
-          </button>
-
-        </div>
-
+      <article class="goal-card bg-white border border-light-outline-variant rounded-2xl p-4 flex flex-col gap-3 shadow-sm" data-category="Quỹ dự phòng" data-current="40000000" data-target="50000000" data-contribution="1000000">
+        <div class="flex items-center justify-between gap-2"><div class="flex items-center gap-3"><span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-blue-100 text-blue-800 shrink-0"><span class="material-symbols-outlined">shield</span></span><div><h2 class="font-semibold text-sm text-light-secondary">Quỹ dự phòng gia đình</h2><p class="text-xs text-light-on-surface-variant mt-1">Từ 01/01/2027 · Đến 31/12/2027</p></div></div><span class="goal-percent shrink-0 px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">80%</span></div>
+        <div class="flex items-center justify-between gap-2"><span class="current-amount text-sm font-bold text-light-secondary">40.000.000 VNĐ</span><span class="text-xs text-light-on-surface-variant">Mục tiêu 50.000.000 VNĐ</span></div>
+        <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden"><div class="progress-bar h-full rounded-full bg-light-secondary" style="width:80%"></div></div>
+        <div class="grid grid-cols-[1fr_auto] gap-2"><button type="button" onclick="contributeGoal(this)" class="contribute-btn py-2.5 rounded-lg bg-light-secondary-container text-light-secondary font-semibold text-xs">Đóng góp (+1.000.000 đ)</button><button type="button" onclick="editContribution(this)" aria-label="Chỉnh sửa khoản đóng góp" class="px-3 rounded-lg border border-light-outline-variant text-light-secondary bg-white"><span class="material-symbols-outlined text-lg">edit</span></button></div>
       </article>
 
-
-      <!-- GOAL 3 -->
-      <article class="goal-card bg-white border border-light-outline-variant rounded-2xl p-4 flex flex-col gap-3 shadow-sm"
-        data-category="Giáo dục"
-        data-current="9000000"
-        data-target="20000000"
-        data-contribution="300000">
-
-        <div class="flex items-center justify-between gap-2">
-
-          <div class="flex items-center gap-3">
-
-            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-100 text-amber-800 shrink-0">
-              <span class="material-symbols-outlined">school</span>
-            </span>
-
-            <div>
-              <h2 class="font-semibold text-sm text-light-secondary">
-                Quỹ học tập Bảo Ngọc
-              </h2>
-
-              <p class="text-xs text-light-on-surface-variant mt-1">
-                Từ 01/03/2027 · Đến 01/09/2027
-              </p>
-            </div>
-
-          </div>
-
-          <span class="goal-percent shrink-0 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
-            45%
-          </span>
-
-        </div>
-
-        <div class="flex items-center justify-between gap-2">
-
-          <span class="current-amount text-sm font-bold text-light-secondary">
-            9.000.000 VNĐ
-          </span>
-
-          <span class="text-xs text-light-on-surface-variant">
-            Mục tiêu 20.000.000 VNĐ
-          </span>
-
-        </div>
-
-        <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
-          <div class="progress-bar h-full rounded-full bg-amber-700" style="width:45%"></div>
-        </div>
-
-        <div class="grid grid-cols-[1fr_auto] gap-2">
-
-          <button onclick="contributeGoal(this)"
-            class="contribute-btn py-2.5 rounded-lg bg-light-secondary-container text-light-secondary font-semibold text-xs">
-            Đóng góp (+300.000 đ)
-          </button>
-
-          <button onclick="editContribution(this)"
-            aria-label="Chỉnh sửa khoản đóng góp"
-            class="px-3 rounded-lg border border-light-outline-variant text-light-secondary bg-white">
-
-            <span class="material-symbols-outlined text-lg">edit</span>
-
-          </button>
-
-        </div>
-
+      <article class="goal-card bg-white border border-light-outline-variant rounded-2xl p-4 flex flex-col gap-3 shadow-sm" data-category="Giáo dục" data-current="9000000" data-target="20000000" data-contribution="300000">
+        <div class="flex items-center justify-between gap-2"><div class="flex items-center gap-3"><span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-100 text-amber-800 shrink-0"><span class="material-symbols-outlined">school</span></span><div><h2 class="font-semibold text-sm text-light-secondary">Quỹ học tập Bảo Ngọc</h2><p class="text-xs text-light-on-surface-variant mt-1">Từ 01/03/2027 · Đến 01/09/2027</p></div></div><span class="goal-percent shrink-0 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">45%</span></div>
+        <div class="flex items-center justify-between gap-2"><span class="current-amount text-sm font-bold text-light-secondary">9.000.000 VNĐ</span><span class="text-xs text-light-on-surface-variant">Mục tiêu 20.000.000 VNĐ</span></div>
+        <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden"><div class="progress-bar h-full rounded-full bg-amber-700" style="width:45%"></div></div>
+        <div class="grid grid-cols-[1fr_auto] gap-2"><button type="button" onclick="contributeGoal(this)" class="contribute-btn py-2.5 rounded-lg bg-light-secondary-container text-light-secondary font-semibold text-xs">Đóng góp (+300.000 đ)</button><button type="button" onclick="editContribution(this)" aria-label="Chỉnh sửa khoản đóng góp" class="px-3 rounded-lg border border-light-outline-variant text-light-secondary bg-white"><span class="material-symbols-outlined text-lg">edit</span></button></div>
       </article>
-
     </section>
-
   </main>
 
-
-  <!-- CREATE GOAL MODAL -->
-  <div id="createModal"
-    class="hidden-modal fixed inset-0 z-50 modal-overlay px-4 flex items-center justify-center">
-
+  <div id="createModal" class="hidden-modal fixed inset-0 z-50 modal-overlay px-4 flex items-center justify-center">
     <div class="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl max-h-[90vh] overflow-y-auto">
-
-      <div class="flex items-center justify-between mb-4">
-
-        <h2 class="font-headline text-lg font-bold text-light-secondary">
-          Tạo mục tiêu tiết kiệm
-        </h2>
-
-        <button onclick="closeCreateModal()"
-          class="w-8 h-8 rounded-full bg-slate-100 text-light-secondary">
-          ✕
-        </button>
-
-      </div>
-
+      <div class="flex items-center justify-between mb-4"><h2 class="font-headline text-lg font-bold text-light-secondary">Tạo mục tiêu tiết kiệm</h2><button type="button" onclick="closeCreateModal()" class="w-8 h-8 rounded-full bg-slate-100 text-light-secondary">✕</button></div>
       <form id="createForm" class="flex flex-col gap-3">
-
-        <div>
-          <label class="block text-xs font-semibold text-light-secondary mb-1.5">
-            Tên mục tiêu
-          </label>
-
-          <input id="goalName"
-            type="text"
-            maxlength="60"
-            required
-            placeholder="Ví dụ: Quỹ du lịch Đà Nẵng"
-            class="w-full rounded-lg border-slate-300 text-sm">
-        </div>
-
-
-        <div>
-          <label class="block text-xs font-semibold text-light-secondary mb-1.5">
-            Nhóm mục tiêu
-          </label>
-
-          <select id="goalCategory"
-            class="w-full rounded-lg border-slate-300 text-sm">
-
-            <option value="Du lịch">Du lịch</option>
-            <option value="Giáo dục">Giáo dục</option>
-            <option value="Quỹ dự phòng">Quỹ dự phòng</option>
-            <option value="Khác">Khác</option>
-
-          </select>
-        </div>
-
-
-        <div>
-          <label class="block text-xs font-semibold text-light-secondary mb-1.5">
-            Số tiền mục tiêu (VNĐ)
-          </label>
-
-          <input id="goalTarget"
-            type="number"
-            min="1"
-            step="1000"
-            required
-            placeholder="20.000.000"
-            class="w-full rounded-lg border-slate-300 text-sm">
-        </div>
-
-
-        <!-- START AND END DATE -->
-        <div>
-
-          <label class="block text-xs font-semibold text-light-secondary mb-2">
-            Thời gian thực hiện mục tiêu
-          </label>
-
-          <div class="grid grid-cols-2 gap-3">
-
-            <div>
-              <label class="block text-xs text-slate-500 mb-1">
-                Từ ngày
-              </label>
-
-              <input id="goalStart"
-                type="date"
-                required
-                class="w-full rounded-lg border-slate-300 text-sm">
-            </div>
-
-            <div>
-              <label class="block text-xs text-slate-500 mb-1">
-                Đến ngày
-              </label>
-
-              <input id="goalEnd"
-                type="date"
-                required
-                class="w-full rounded-lg border-slate-300 text-sm">
-            </div>
-
-          </div>
-
-          <p id="dateError" class="hidden text-xs text-red-600 mt-2">
-            Ngày kết thúc phải sau ngày bắt đầu.
-          </p>
-
-        </div>
-
-
-        <!-- CONTRIBUTION -->
-        <div>
-
-          <label class="block text-xs font-semibold text-light-secondary mb-1.5">
-            Khoản đóng góp mặc định cho hũ này (VNĐ)
-          </label>
-
-          <input id="goalContribution"
-            type="number"
-            min="1"
-            step="1000"
-            value="500000"
-            required
-            class="w-full rounded-lg border-slate-300 text-sm">
-
-          <p class="text-xs text-slate-500 mt-1">
-            Bạn có thể chỉnh sửa khoản đóng góp sau khi tạo hũ.
-          </p>
-
-        </div>
-
-
-        <div class="flex gap-2 pt-3">
-
-          <button type="button"
-            onclick="closeCreateModal()"
-            class="flex-1 py-2.5 rounded-lg border border-slate-300 text-light-secondary text-sm font-semibold">
-
-            Hủy
-
-          </button>
-
-          <button type="submit"
-            class="flex-1 py-2.5 rounded-lg bg-shb-red text-white text-sm font-semibold">
-
-            Lưu mục tiêu
-
-          </button>
-
-        </div>
-
+        <div><label class="block text-xs font-semibold text-light-secondary mb-1.5">Tên mục tiêu</label><input id="goalName" type="text" maxlength="60" required placeholder="Ví dụ: Quỹ du lịch Đà Nẵng" class="w-full rounded-lg border-slate-300 text-sm"></div>
+        <div><label class="block text-xs font-semibold text-light-secondary mb-1.5">Nhóm mục tiêu</label><select id="goalCategory" class="w-full rounded-lg border-slate-300 text-sm"><option>Du lịch</option><option>Giáo dục</option><option>Quỹ dự phòng</option><option>Khác</option></select></div>
+        <div><label class="block text-xs font-semibold text-light-secondary mb-1.5">Số tiền mục tiêu (VNĐ)</label><input id="goalTarget" type="number" min="1" step="1000" required placeholder="20000000" class="w-full rounded-lg border-slate-300 text-sm"></div>
+        <div><label class="block text-xs font-semibold text-light-secondary mb-2">Thời gian thực hiện mục tiêu</label><div class="grid grid-cols-2 gap-3"><div><label class="block text-xs text-slate-500 mb-1">Từ ngày</label><input id="goalStart" type="date" required class="w-full rounded-lg border-slate-300 text-sm"></div><div><label class="block text-xs text-slate-500 mb-1">Đến ngày</label><input id="goalEnd" type="date" required class="w-full rounded-lg border-slate-300 text-sm"></div></div><p id="dateError" class="hidden text-xs text-red-600 mt-2">Ngày kết thúc phải sau ngày bắt đầu.</p></div>
+        <div><label class="block text-xs font-semibold text-light-secondary mb-1.5">Khoản đóng góp mặc định (VNĐ)</label><input id="goalContribution" type="number" min="1" step="1000" value="500000" required class="w-full rounded-lg border-slate-300 text-sm"><p class="text-xs text-slate-500 mt-1">Có thể chỉnh sửa sau khi tạo hũ.</p></div>
+        <div class="flex gap-2 pt-3"><button type="button" onclick="closeCreateModal()" class="flex-1 py-2.5 rounded-lg border border-slate-300 text-light-secondary text-sm font-semibold">Hủy</button><button type="submit" class="flex-1 py-2.5 rounded-lg bg-shb-red text-white text-sm font-semibold">Lưu mục tiêu</button></div>
       </form>
-
     </div>
-
   </div>
 
-
-  <!-- EDIT CONTRIBUTION MODAL -->
-  <div id="contributionModal"
-    class="hidden-modal fixed inset-0 z-50 modal-overlay px-4 flex items-center justify-center">
-
+  <div id="contributionModal" class="hidden-modal fixed inset-0 z-50 modal-overlay px-4 flex items-center justify-center">
     <div class="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl">
-
-      <div class="flex items-center justify-between mb-4">
-
-        <h2 class="font-headline text-lg font-bold text-light-secondary">
-          Chỉnh sửa khoản đóng góp
-        </h2>
-
-        <button onclick="closeContributionModal()"
-          class="w-8 h-8 rounded-full bg-slate-100 text-light-secondary">
-          ✕
-        </button>
-
-      </div>
-
-      <p id="editingGoalName"
-        class="text-sm font-semibold text-light-secondary mb-3">
-      </p>
-
-      <form id="contributionForm">
-
-        <label class="block text-xs font-semibold text-light-secondary mb-1.5">
-          Khoản đóng góp mới (VNĐ)
-        </label>
-
-        <input id="newContribution"
-          type="number"
-          min="1"
-          step="1000"
-          required
-          class="w-full rounded-lg border-slate-300 text-sm">
-
-        <p class="text-xs text-slate-500 mt-2">
-          Mức đóng góp này chỉ áp dụng cho hũ tiết kiệm đang chọn.
-        </p>
-
-        <div class="flex gap-2 pt-4">
-
-          <button type="button"
-            onclick="closeContributionModal()"
-            class="flex-1 py-2.5 rounded-lg border border-slate-300 text-light-secondary text-sm font-semibold">
-
-            Hủy
-
-          </button>
-
-          <button type="submit"
-            class="flex-1 py-2.5 rounded-lg bg-light-secondary text-white text-sm font-semibold">
-
-            Lưu thay đổi
-
-          </button>
-
-        </div>
-
-      </form>
-
+      <div class="flex items-center justify-between mb-4"><h2 class="font-headline text-lg font-bold text-light-secondary">Chỉnh sửa khoản đóng góp</h2><button type="button" onclick="closeContributionModal()" class="w-8 h-8 rounded-full bg-slate-100 text-light-secondary">✕</button></div>
+      <p id="editingGoalName" class="text-sm font-semibold text-light-secondary mb-3"></p>
+      <form id="contributionForm"><label class="block text-xs font-semibold text-light-secondary mb-1.5">Khoản đóng góp mới (VNĐ)</label><input id="newContribution" type="number" min="1" step="1000" required class="w-full rounded-lg border-slate-300 text-sm"><p class="text-xs text-slate-500 mt-2">Mức đóng góp chỉ áp dụng cho hũ đang chọn.</p><div class="flex gap-2 pt-4"><button type="button" onclick="closeContributionModal()" class="flex-1 py-2.5 rounded-lg border border-slate-300 text-light-secondary text-sm font-semibold">Hủy</button><button type="submit" class="flex-1 py-2.5 rounded-lg bg-light-secondary text-white text-sm font-semibold">Lưu thay đổi</button></div></form>
     </div>
-
   </div>
 
-
-  <!-- BOTTOM NAVIGATION -->
-  <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-light-outline-variant">
-
-    <div class="max-w-md mx-auto grid grid-cols-5 h-[72px] items-center">
-
-      <a href="../home/TrangChu.html"
-        class="flex flex-col items-center justify-center gap-1 text-slate-500">
-
-        <span class="material-symbols-outlined">home</span>
-        <span class="text-[10px]">Trang chủ</span>
-
-      </a>
-
-      <a href="../family-finance/TaiChinhGiaDinh.html"
-        class="flex flex-col items-center justify-center gap-1 text-shb-red">
-
-        <span class="material-symbols-outlined"
-          style="font-variation-settings:'FILL' 1">
-          family_restroom
-        </span>
-
-        <span class="text-[10px] font-semibold">Gia đình</span>
-
-      </a>
-
-      <a href="../step2cash/Step2Cash.html"
-        class="flex flex-col items-center justify-center gap-1 text-slate-500">
-
-        <span class="material-symbols-outlined">directions_walk</span>
-        <span class="text-[10px]">Step2Cash</span>
-
-      </a>
-
-      <a href="../investplay/InvestPlay.html"
-        class="flex flex-col items-center justify-center gap-1 text-slate-500">
-
-        <span class="material-symbols-outlined">candlestick_chart</span>
-        <span class="text-[10px]">InvestPlay</span>
-
-      </a>
-
-      <a href="../profile/CaNhanCaiDat.html"
-        class="flex flex-col items-center justify-center gap-1 text-slate-500">
-
-        <span class="material-symbols-outlined">person</span>
-        <span class="text-[10px]">Cá nhân</span>
-
-      </a>
-
-    </div>
-
-  </nav>
-
+  <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-light-outline-variant"><div class="max-w-md mx-auto grid grid-cols-5 h-[72px] items-center">
+    <a href="../home/TrangChu.html" class="flex flex-col items-center justify-center gap-1 text-slate-500"><span class="material-symbols-outlined">home</span><span class="text-[10px]">Trang chủ</span></a>
+    <a href="../family-finance/TaiChinhGiaDinh.html" class="flex flex-col items-center justify-center gap-1 text-shb-red"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">family_restroom</span><span class="text-[10px] font-semibold">Gia đình</span></a>
+    <a href="../step2cash/Step2Cash.html" class="flex flex-col items-center justify-center gap-1 text-slate-500"><span class="material-symbols-outlined">directions_walk</span><span class="text-[10px]">Step2Cash</span></a>
+    <a href="../investplay/InvestPlay.html" class="flex flex-col items-center justify-center gap-1 text-slate-500"><span class="material-symbols-outlined">candlestick_chart</span><span class="text-[10px]">InvestPlay</span></a>
+    <a href="../profile/CaNhanCaiDat.html" class="flex flex-col items-center justify-center gap-1 text-slate-500"><span class="material-symbols-outlined">person</span><span class="text-[10px]">Cá nhân</span></a>
+  </div></nav>
 </div>
 
-
-<!-- JAVASCRIPT -->
 <script>
-
   let currentEditingCard = null;
+  const DETAIL_FILE = './ChiTietQuy_SHB_FAMILY_PLUS.html';
+  const STORAGE_KEY = 'shbFamilyPlus_danangFund';
 
-  // FORMAT MONEY
-  function formatVND(value) {
-    return new Intl.NumberFormat('vi-VN').format(value);
+  function formatVND(value){return new Intl.NumberFormat('vi-VN').format(Number(value)||0);}
+  function formatDate(value){const [y,m,d]=value.split('-');return `${d}/${m}/${y}`;}
+
+  function saveDanangFund(){
+    const card=document.getElementById('danangGoal');
+    if(!card)return;
+    const data={current:Number(card.dataset.current),target:Number(card.dataset.target),contribution:Number(card.dataset.contribution)};
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
   }
 
-
-  // FORMAT DATE
-  function formatDate(value) {
-    const [year, month, day] = value.split('-');
-    return `${day}/${month}/${year}`;
-  }
-
-
-  // UPDATE GOAL PROGRESS
-  function updateGoalProgress(card) {
-
-    const current = Number(card.dataset.current);
-    const target = Number(card.dataset.target);
-
-    const percent = target > 0
-      ? Math.min((current / target) * 100, 100)
-      : 0;
-
-    card.querySelector('.current-amount').textContent =
-      formatVND(current) + ' VNĐ';
-
-    card.querySelector('.goal-percent').textContent =
-      Number(percent.toFixed(1)).toLocaleString('vi-VN') + '%';
-
-    card.querySelector('.progress-bar').style.width =
-      percent + '%';
-
-    const button = card.querySelector('.contribute-btn');
-
-    if (current >= target) {
-      button.textContent = 'Đã hoàn thành mục tiêu';
-      button.disabled = true;
-      button.classList.add('opacity-60');
-    } else {
-      button.disabled = false;
-      button.classList.remove('opacity-60');
-
-      const amount = Number(card.dataset.contribution);
-
-      button.textContent =
-        'Đóng góp (+' + formatVND(amount) + ' đ)';
-    }
-
-  }
-
-
-  // OPEN CREATE MODAL
-  function openCreateModal() {
-
-    document.getElementById('createForm').reset();
-
-    document.getElementById('goalContribution').value = 500000;
-
-    document.getElementById('dateError').classList.add('hidden');
-
-    document.getElementById('createModal').classList.remove('hidden-modal');
-
-  }
-
-
-  // CLOSE CREATE MODAL
-  function closeCreateModal() {
-
-    document.getElementById('createModal').classList.add('hidden-modal');
-
-  }
-
-
-  // EDIT CONTRIBUTION
-  function editContribution(button) {
-
-    const card = button.closest('.goal-card');
-
-    currentEditingCard = card;
-
-    const name = card.querySelector('h2').textContent.trim();
-
-    const amount = card.dataset.contribution;
-
-    document.getElementById('editingGoalName').textContent = name;
-
-    document.getElementById('newContribution').value = amount;
-
-    document.getElementById('contributionModal').classList.remove('hidden-modal');
-
-  }
-
-
-  // CLOSE CONTRIBUTION MODAL
-  function closeContributionModal() {
-
-    document.getElementById('contributionModal').classList.add('hidden-modal');
-
-    currentEditingCard = null;
-
-  }
-
-
-  // SAVE CONTRIBUTION
-  document.getElementById('contributionForm').addEventListener('submit', function(event) {
-
-    event.preventDefault();
-
-    if (!currentEditingCard) return;
-
-    const amount = Number(document.getElementById('newContribution').value);
-
-    if (!Number.isFinite(amount) || amount <= 0) {
-      alert('Vui lòng nhập khoản đóng góp hợp lệ.');
-      return;
-    }
-
-    currentEditingCard.dataset.contribution = amount;
-
-    updateGoalProgress(currentEditingCard);
-
-    closeContributionModal();
-
-  });
-
-
-  // CONTRIBUTE MONEY
-  function contributeGoal(button) {
-
-    const card = button.closest('.goal-card');
-
-    const amount = Number(card.dataset.contribution);
-
-    const current = Number(card.dataset.current);
-
-    const target = Number(card.dataset.target);
-
-    if (current >= target) {
-      alert('Mục tiêu này đã hoàn thành.');
-      return;
-    }
-
-    const actualAmount = Math.min(amount, target - current);
-
-    const confirmPayment = confirm(
-      'Bạn có muốn đóng góp ' +
-      formatVND(actualAmount) +
-      ' VNĐ vào ' +
-      card.querySelector('h2').textContent.trim() +
-      ' không?'
-    );
-
-    if (!confirmPayment) return;
-
-    card.dataset.current = current + actualAmount;
-
-    updateGoalProgress(card);
-
-    alert(
-      'Đóng góp thành công ' +
-      formatVND(actualAmount) +
-      ' VNĐ!'
-    );
-
-  }
-
-
-  // CREATE NEW GOAL
-  document.getElementById('createForm').addEventListener('submit', function(event) {
-
-    event.preventDefault();
-
-    const name = document.getElementById('goalName').value.trim();
-
-    const category = document.getElementById('goalCategory').value;
-
-    const target = Number(document.getElementById('goalTarget').value);
-
-    const start = document.getElementById('goalStart').value;
-
-    const end = document.getElementById('goalEnd').value;
-
-    const contribution = Number(document.getElementById('goalContribution').value);
-
-    const dateError = document.getElementById('dateError');
-
-    // VALIDATE DATE
-    if (!start || !end || end <= start) {
-
-      dateError.classList.remove('hidden');
-
-      return;
-
-    }
-
-    dateError.classList.add('hidden');
-
-    if (!name || target <= 0 || contribution <= 0) {
-
-      alert('Vui lòng kiểm tra lại thông tin mục tiêu.');
-
-      return;
-
-    }
-
-    // CREATE CARD
-    const card = document.createElement('article');
-
-    card.className =
-      'goal-card bg-white border border-light-outline-variant rounded-2xl p-4 flex flex-col gap-3 shadow-sm';
-
-    card.dataset.category = category;
-
-    card.dataset.current = 0;
-
-    card.dataset.target = target;
-
-    card.dataset.contribution = contribution;
-
-    let icon = 'savings';
-
-    let iconColor = 'bg-blue-100 text-blue-800';
-
-    if (category === 'Du lịch') {
-      icon = 'flight_takeoff';
-      iconColor = 'bg-green-100 text-green-800';
-    }
-
-    if (category === 'Giáo dục') {
-      icon = 'school';
-      iconColor = 'bg-amber-100 text-amber-800';
-    }
-
-    if (category === 'Quỹ dự phòng') {
-      icon = 'shield';
-      iconColor = 'bg-blue-100 text-blue-800';
-    }
-
-    card.innerHTML = `
-
-      <div class="flex items-center justify-between gap-2">
-
-        <div class="flex items-center gap-3">
-
-          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl ${iconColor} shrink-0">
-
-            <span class="material-symbols-outlined">${icon}</span>
-
-          </span>
-
-          <div>
-
-            <h2 class="font-semibold text-sm text-light-secondary"></h2>
-
-            <p class="text-xs text-light-on-surface-variant mt-1"></p>
-
-          </div>
-
-        </div>
-
-        <span class="goal-percent shrink-0 px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">
-          0%
-        </span>
-
-      </div>
-
-      <div class="flex items-center justify-between gap-2">
-
-        <span class="current-amount text-sm font-bold text-light-secondary">
-          0 VNĐ
-        </span>
-
-        <span class="text-xs text-light-on-surface-variant">
-          Mục tiêu ${formatVND(target)} VNĐ
-        </span>
-
-      </div>
-
-      <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
-
-        <div class="progress-bar h-full rounded-full bg-light-secondary" style="width:0%"></div>
-
-      </div>
-
-      <div class="grid grid-cols-[1fr_auto] gap-2">
-
-        <button onclick="contributeGoal(this)"
-          class="contribute-btn py-2.5 rounded-lg bg-light-secondary-container text-light-secondary font-semibold text-xs">
-
-          Đóng góp (+${formatVND(contribution)} đ)
-
-        </button>
-
-        <button onclick="editContribution(this)"
-          aria-label="Chỉnh sửa khoản đóng góp"
-          class="px-3 rounded-lg border border-light-outline-variant text-light-secondary bg-white">
-
-          <span class="material-symbols-outlined text-lg">edit</span>
-
-        </button>
-
-      </div>
-
-    `;
-
-    card.querySelector('h2').textContent = name;
-
-    card.querySelector('p').textContent =
-      'Từ ' + formatDate(start) + ' · Đến ' + formatDate(end);
-
-    document.getElementById('goalList').appendChild(card);
-
-    closeCreateModal();
-
-    // APPLY CURRENT FILTER
-    const activeFilter = document.querySelector('.filter-btn.bg-light-secondary');
-
-    const selectedCategory = activeFilter
-      ? activeFilter.textContent.trim()
-      : 'Tất cả';
-
-    if (selectedCategory !== 'Tất cả' && selectedCategory !== category) {
-      card.style.display = 'none';
-    }
-
-    alert('Tạo mục tiêu tiết kiệm thành công!');
-
-  });
-
-
-  // FILTER GOALS
-  function filterGoals(category, button) {
-
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-
-      btn.classList.remove('bg-light-secondary', 'text-white');
-
-      btn.classList.add('bg-white', 'text-light-secondary', 'border', 'border-light-outline-variant');
-
-    });
-
-    button.classList.remove('bg-white', 'text-light-secondary', 'border', 'border-light-outline-variant');
-
-    button.classList.add('bg-light-secondary', 'text-white');
-
-    document.querySelectorAll('.goal-card').forEach(card => {
-
-      if (category === 'Tất cả' || card.dataset.category === category) {
-
-        card.style.display = 'flex';
-
-      } else {
-
-        card.style.display = 'none';
-
+  function loadDanangFund(){
+    const card=document.getElementById('danangGoal');
+    if(!card)return;
+    try{
+      const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+      if(saved && Number.isFinite(saved.current) && Number.isFinite(saved.target)){
+        card.dataset.current=saved.current;
+        card.dataset.target=saved.target;
+        if(Number.isFinite(saved.contribution))card.dataset.contribution=saved.contribution;
       }
-
-    });
-
+    }catch(error){console.warn('Không đọc được dữ liệu quỹ demo:',error);}
   }
 
+  function updateGoalProgress(card){
+    const current=Number(card.dataset.current),target=Number(card.dataset.target);
+    const percent=target>0?Math.min((current/target)*100,100):0;
+    card.querySelector('.current-amount').textContent=formatVND(current)+' VNĐ';
+    card.querySelector('.goal-percent').textContent=Number(percent.toFixed(1)).toLocaleString('vi-VN')+'%';
+    card.querySelector('.progress-bar').style.width=percent+'%';
+    const button=card.querySelector('.contribute-btn');
+    if(current>=target){button.textContent='Đã hoàn thành mục tiêu';button.disabled=true;button.classList.add('opacity-60');}
+    else{button.disabled=false;button.classList.remove('opacity-60');button.textContent='Đóng góp (+'+formatVND(Number(card.dataset.contribution))+' đ)';}
+  }
 
-  // INITIALIZE PROGRESS
-  document.querySelectorAll('.goal-card').forEach(card => {
+  function openGoalDetail(event){
+    if(event.target.closest('button'))return;
+    const card=event.currentTarget;
+    if(card.id!=='danangGoal')return;
+    saveDanangFund();
+    window.location.href=DETAIL_FILE;
+  }
 
-    updateGoalProgress(card);
+  function openCreateModal(){document.getElementById('createForm').reset();document.getElementById('goalContribution').value=500000;document.getElementById('dateError').classList.add('hidden');document.getElementById('createModal').classList.remove('hidden-modal');}
+  function closeCreateModal(){document.getElementById('createModal').classList.add('hidden-modal');}
+  function editContribution(button){
+    currentEditingCard=button.closest('.goal-card');
+    document.getElementById('editingGoalName').textContent=currentEditingCard.querySelector('h2').textContent.trim();
+    document.getElementById('newContribution').value=currentEditingCard.dataset.contribution;
+    document.getElementById('contributionModal').classList.remove('hidden-modal');
+  }
+  function closeContributionModal(){document.getElementById('contributionModal').classList.add('hidden-modal');currentEditingCard=null;}
 
+  document.getElementById('contributionForm').addEventListener('submit',function(event){
+    event.preventDefault();if(!currentEditingCard)return;
+    const amount=Number(document.getElementById('newContribution').value);
+    if(!Number.isFinite(amount)||amount<=0){alert('Vui lòng nhập khoản đóng góp hợp lệ.');return;}
+    currentEditingCard.dataset.contribution=amount;updateGoalProgress(currentEditingCard);
+    if(currentEditingCard.id==='danangGoal')saveDanangFund();
+    closeContributionModal();
   });
 
+  function contributeGoal(button){
+    const card=button.closest('.goal-card'),amount=Number(card.dataset.contribution);
+    const current=Number(card.dataset.current),target=Number(card.dataset.target);
+    if(current>=target){alert('Mục tiêu này đã hoàn thành.');return;}
+    const actualAmount=Math.min(amount,target-current);
+    if(!confirm('Bạn có muốn đóng góp '+formatVND(actualAmount)+' VNĐ vào '+card.querySelector('h2').textContent.trim()+' không?'))return;
+    card.dataset.current=current+actualAmount;updateGoalProgress(card);
+    if(card.id==='danangGoal')saveDanangFund();
+    alert('Đóng góp thành công '+formatVND(actualAmount)+' VNĐ!');
+  }
 
-  // CLOSE MODALS WHEN CLICKING OUTSIDE
-  document.getElementById('createModal').addEventListener('click', function(event) {
-
-    if (event.target === this) closeCreateModal();
-
+  document.getElementById('createForm').addEventListener('submit',function(event){
+    event.preventDefault();
+    const name=document.getElementById('goalName').value.trim();
+    const category=document.getElementById('goalCategory').value;
+    const target=Number(document.getElementById('goalTarget').value);
+    const start=document.getElementById('goalStart').value,end=document.getElementById('goalEnd').value;
+    const contribution=Number(document.getElementById('goalContribution').value);
+    const dateError=document.getElementById('dateError');
+    if(!start||!end||end<=start){dateError.classList.remove('hidden');return;}
+    dateError.classList.add('hidden');
+    if(!name||!Number.isFinite(target)||target<=0||!Number.isFinite(contribution)||contribution<=0){alert('Vui lòng kiểm tra lại thông tin mục tiêu.');return;}
+    const card=document.createElement('article');
+    card.className='goal-card bg-white border border-light-outline-variant rounded-2xl p-4 flex flex-col gap-3 shadow-sm';
+    card.dataset.category=category;card.dataset.current='0';card.dataset.target=String(target);card.dataset.contribution=String(contribution);
+    let icon='savings',iconColor='bg-blue-100 text-blue-800';
+    if(category==='Du lịch'){icon='flight_takeoff';iconColor='bg-green-100 text-green-800';}
+    if(category==='Giáo dục'){icon='school';iconColor='bg-amber-100 text-amber-800';}
+    if(category==='Quỹ dự phòng'){icon='shield';iconColor='bg-blue-100 text-blue-800';}
+    card.innerHTML=`<div class="flex items-center justify-between gap-2"><div class="flex items-center gap-3"><span class="inline-flex items-center justify-center w-10 h-10 rounded-xl ${iconColor} shrink-0"><span class="material-symbols-outlined">${icon}</span></span><div><h2 class="font-semibold text-sm text-light-secondary"></h2><p class="text-xs text-light-on-surface-variant mt-1"></p></div></div><span class="goal-percent shrink-0 px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">0%</span></div><div class="flex items-center justify-between gap-2"><span class="current-amount text-sm font-bold text-light-secondary">0 VNĐ</span><span class="text-xs text-light-on-surface-variant">Mục tiêu ${formatVND(target)} VNĐ</span></div><div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden"><div class="progress-bar h-full rounded-full bg-light-secondary" style="width:0%"></div></div><div class="grid grid-cols-[1fr_auto] gap-2"><button type="button" onclick="contributeGoal(this)" class="contribute-btn py-2.5 rounded-lg bg-light-secondary-container text-light-secondary font-semibold text-xs">Đóng góp (+${formatVND(contribution)} đ)</button><button type="button" onclick="editContribution(this)" aria-label="Chỉnh sửa khoản đóng góp" class="px-3 rounded-lg border border-light-outline-variant text-light-secondary bg-white"><span class="material-symbols-outlined text-lg">edit</span></button></div>`;
+    card.querySelector('h2').textContent=name;card.querySelector('p').textContent='Từ '+formatDate(start)+' · Đến '+formatDate(end);
+    document.getElementById('goalList').appendChild(card);updateGoalProgress(card);closeCreateModal();
+    const activeFilter=document.querySelector('.filter-btn.bg-light-secondary');
+    const selectedCategory=activeFilter?activeFilter.textContent.trim():'Tất cả';
+    if(selectedCategory!=='Tất cả'&&selectedCategory!==category)card.style.display='none';
+    alert('Tạo mục tiêu tiết kiệm thành công!');
   });
 
-  document.getElementById('contributionModal').addEventListener('click', function(event) {
+  function filterGoals(category,button){
+    document.querySelectorAll('.filter-btn').forEach(btn=>{btn.classList.remove('bg-light-secondary','text-white');btn.classList.add('bg-white','text-light-secondary','border','border-light-outline-variant');});
+    button.classList.remove('bg-white','text-light-secondary','border','border-light-outline-variant');button.classList.add('bg-light-secondary','text-white');
+    document.querySelectorAll('.goal-card').forEach(card=>{card.style.display=(category==='Tất cả'||card.dataset.category===category)?'flex':'none';});
+  }
 
-    if (event.target === this) closeContributionModal();
-
-  });
-
+  document.getElementById('danangGoal').addEventListener('click',openGoalDetail);
+  document.getElementById('danangGoal').addEventListener('keydown',function(event){if(event.key==='Enter'||event.key===' '){event.preventDefault();openGoalDetail(event);}});
+  loadDanangFund();
+  document.querySelectorAll('.goal-card').forEach(updateGoalProgress);
+  document.getElementById('createModal').addEventListener('click',function(event){if(event.target===this)closeCreateModal();});
+  document.getElementById('contributionModal').addEventListener('click',function(event){if(event.target===this)closeContributionModal();});
 </script>
-
 </body>
 </html>
