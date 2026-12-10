@@ -3,344 +3,186 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0F2547">
-  <title>Chi tiết quỹ &amp; Rút tiền thanh toán — SHB FAMILY+</title>
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <title>Chi tiết quỹ & Rút tiền thanh toán — SHB FAMILY+</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            shb: { red: '#C8102E', navy: '#0F2547' },
-            success: '#15803D',
-            'success-soft': '#DCFCE7',
-            'surface': '#F8FAFC',
-            'surface-soft': '#F1F5F9',
-            'line': '#CBD5E1'
-          },
-          fontFamily: {
-            display: ['Plus Jakarta Sans', 'sans-serif'],
-            body: ['Be Vietnam Pro', 'sans-serif']
-          }
-        }
-      }
-    };
+    tailwind.config={theme:{extend:{colors:{'shb-red':'#C8102E','navy':'#0F2547','light-secondary':'#0F2547','light-secondary-container':'#E5EEFF','light-surface':'#F8FAFC','light-outline-variant':'#CBD5E1','light-on-surface-variant':'#475569'},fontFamily:{headline:['Plus Jakarta Sans','sans-serif'],body:['Be Vietnam Pro','sans-serif']}}}};
   </script>
-
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Be Vietnam Pro', sans-serif; background: #F1F5F9; color: #0B1C30; }
-    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 500; vertical-align: middle; }
-    .app-shell { width: 100%; max-width: 480px; min-height: 100vh; margin: 0 auto; background: #F8FAFC; padding-bottom: 94px; }
-    .money { font-variant-numeric: tabular-nums; }
-    .field { width: 100%; border: 1px solid #CBD5E1; border-radius: 10px; background: #F8FAFC; padding: 12px 14px; outline: none; }
-    .field:focus { border-color: #0F2547; box-shadow: 0 0 0 3px rgba(15,37,71,.10); }
-    .quick-btn { border-radius: 7px; padding: 8px 4px; background: #F1F5F9; color: #0F2547; font-size: 12px; font-weight: 600; }
-    .quick-btn:hover { background: #E2E8F0; }
-    .primary-btn { width: 100%; border-radius: 10px; padding: 13px 16px; background: #C8102E; color: white; font-weight: 700; }
-    .primary-btn:hover { background: #A80D26; }
-    .secondary-btn { border-radius: 10px; padding: 12px 8px; background: #E5EEFF; color: #0F2547; font-weight: 600; }
-    .secondary-btn:hover { background: #DCE9FF; }
-    .history-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; border-bottom: 1px solid #E2E8F0; }
-    .history-row:last-child { border-bottom: 0; }
-    .bottom-link { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #64748B; font-size: 10px; font-weight: 600; text-decoration: none; }
-    .bottom-link.active { color: #C8102E; }
-    .bottom-link .material-symbols-outlined { font-size: 23px; }
-    button:focus-visible, a:focus-visible { outline: 3px solid rgba(200,16,46,.35); outline-offset: 2px; }
+    *{-webkit-tap-highlight-color:transparent}
+    body{font-family:'Be Vietnam Pro',sans-serif;background:#F1F5F9;color:#0B1C30}
+    .font-headline{font-family:'Plus Jakarta Sans',sans-serif}
+    .progress-bar{transition:width .3s ease}
+    .tab-active{background:#0F2547;color:white}
+    .tab-inactive{background:white;color:#475569;border:1px solid #CBD5E1}
+    .toast{animation:fadeIn .2s ease}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
   </style>
 </head>
+<body class="antialiased">
+<div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col pb-24">
+  <header class="sticky top-0 z-20 bg-white/95 border-b border-light-outline-variant px-4 py-3 flex items-center gap-3">
+    <a href="./M_c_ti_u_ti_t_ki_m_gia___nh.html" aria-label="Quay lại mục tiêu tiết kiệm" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant text-light-secondary"><span class="material-symbols-outlined">arrow_back</span></a>
+    <div class="min-w-0 flex-1"><p class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">SHB FAMILY+</p><h1 class="font-headline text-lg font-bold text-light-secondary">Chi tiết quỹ</h1></div>
+    <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">BẢN DEMO</span>
+  </header>
 
-<body>
-  <div class="app-shell">
-    <!-- Header -->
-    <header class="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-line bg-white/95 px-4 py-3 backdrop-blur">
-      <div class="flex min-w-0 items-center gap-3">
-        <a href="M_c_ti_u_ti_t_ki_m_gia___nh.html" aria-label="Quay lại mục tiêu tiết kiệm"
-           class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-surface-soft text-shb-navy">
-          <span class="material-symbols-outlined">arrow_back</span>
-        </a>
-        <h1 class="truncate font-display text-lg font-bold text-shb-navy">Chi tiết quỹ hũ</h1>
+  <main class="flex-1 px-4 pt-4 flex flex-col gap-4">
+    <section class="rounded-2xl bg-white border border-light-outline-variant p-4 shadow-sm">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="w-11 h-11 rounded-xl bg-green-100 text-green-800 flex items-center justify-center"><span class="material-symbols-outlined text-2xl">flight_takeoff</span></span>
+        <div class="min-w-0 flex-1"><h2 class="font-headline font-bold text-base text-light-secondary">Quỹ du lịch Đà Nẵng</h2><p class="text-xs text-slate-500 mt-1">Quỹ tiết kiệm gia đình · 4 thành viên</p></div>
+        <span class="text-xs font-semibold text-green-700 bg-green-50 px-2 py-1 rounded-full">Đang thực hiện</span>
       </div>
-      <span class="shrink-0 rounded-full bg-amber-100 px-3 py-1 text-[10px] font-bold tracking-wide text-amber-800">BẢN DEMO</span>
-    </header>
-
-    <main class="flex flex-col gap-5 px-4 pb-6 pt-4">
-      <!-- Summary -->
-      <section aria-label="Thông tin hũ tiết kiệm" class="rounded-2xl bg-shb-navy p-5 text-white shadow-sm">
-        <div class="flex items-center justify-between gap-3">
-          <div class="flex min-w-0 items-center gap-3">
-            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15">
-              <span class="material-symbols-outlined text-2xl">flight_takeoff</span>
-            </div>
-            <div class="min-w-0">
-              <h2 id="jar-name" class="truncate font-display text-base font-bold">Quỹ du lịch Đà Nẵng</h2>
-              <p class="mt-1 text-xs text-white/75">Hũ chung • 4 thành viên</p>
-            </div>
-          </div>
-          <span id="jar-pct" class="shrink-0 rounded-full bg-green-100 px-2.5 py-1 text-xs font-bold text-green-900">62,5%</span>
-        </div>
-
-        <div class="mt-5">
-          <p class="text-xs text-white/75">Số dư trong hũ hiện có</p>
-          <p id="jar-balance" class="money mt-1 font-display text-3xl font-bold">12.500.000 VNĐ</p>
-        </div>
-
-        <div class="mt-4">
-          <div class="h-2.5 overflow-hidden rounded-full bg-white/20">
-            <div id="jar-bar" class="h-full rounded-full bg-green-300 transition-all" style="width:62.5%"></div>
-          </div>
-          <div class="mt-2 flex items-center justify-between gap-2 text-[11px] text-white/75">
-            <span id="jar-goal-label">Mục tiêu: 20.000.000 VNĐ</span>
-            <span id="jar-deadline-label">Hạn: 30/06/2027</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Quick actions -->
-      <section class="grid grid-cols-2 gap-3">
-        <button type="button" id="deposit-shortcut" class="secondary-btn flex items-center justify-center gap-2">
-          <span class="material-symbols-outlined">add_circle</span> Thêm vào hũ
-        </button>
-        <button type="button" id="withdraw-shortcut" class="flex items-center justify-center gap-2 rounded-xl bg-shb-red px-3 py-3 font-semibold text-white hover:bg-red-800">
-          <span class="material-symbols-outlined">payments</span> Rút thanh toán
-        </button>
-      </section>
-
-      <!-- Withdraw form -->
-      <section id="withdraw-section" aria-labelledby="withdraw-title" class="rounded-2xl border border-line bg-white p-4 shadow-sm">
-        <div class="mb-4 flex items-center justify-between gap-2">
-          <h2 id="withdraw-title" class="font-display text-lg font-bold text-shb-navy">Rút tiền ra thanh toán</h2>
-          <span class="rounded-full bg-surface-soft px-2.5 py-1 text-[10px] font-semibold text-slate-600">Mô phỏng</span>
-        </div>
-
-        <div class="mb-4">
-          <label for="withdraw-amount" class="mb-2 block text-sm font-semibold text-shb-navy">Số tiền cần rút (VNĐ)</label>
-          <input id="withdraw-amount" class="field money" type="number" min="1" step="1000" value="1500000" inputmode="numeric">
-          <div class="mt-2 grid grid-cols-4 gap-2">
-            <button type="button" class="quick-btn" data-amount="500000">500K</button>
-            <button type="button" class="quick-btn" data-amount="1000000">1 triệu</button>
-            <button type="button" class="quick-btn" data-amount="2000000">2 triệu</button>
-            <button type="button" id="withdraw-all" class="quick-btn text-shb-red">Tất cả</button>
-          </div>
-        </div>
-
-        <div class="mb-4">
-          <label for="withdraw-dest" class="mb-2 block text-sm font-semibold text-shb-navy">Hình thức sử dụng</label>
-          <select id="withdraw-dest" class="field">
-            <option>Thanh toán hóa đơn / QR SHB SAHA</option>
-            <option>Chuyển về TK thanh toán SHB •••• 6889</option>
-            <option>Chi tiêu trực tiếp cho Quỹ du lịch</option>
-          </select>
-        </div>
-
-        <div class="mb-4">
-          <label for="withdraw-note" class="mb-2 block text-sm font-semibold text-shb-navy">Nội dung thanh toán</label>
-          <input id="withdraw-note" class="field" type="text" maxlength="120" value="Thanh toán đặt vé máy bay Đà Nẵng">
-        </div>
-
-        <button type="button" id="confirm-withdraw" class="primary-btn">Xác nhận rút tiền thanh toán</button>
-        <div id="jar-feedback" class="mt-3 hidden rounded-xl p-3 text-sm" role="status" aria-live="polite"></div>
-      </section>
-
-      <!-- Jar information -->
-      <section aria-label="Thông tin chi tiết về hũ" class="overflow-hidden rounded-xl border border-line bg-white shadow-sm">
-        <div class="flex items-center justify-between gap-3 border-b border-slate-100 p-4">
-          <span class="text-xs text-slate-500">Ngày tạo hũ</span>
-          <span class="text-sm font-semibold text-shb-navy">01/09/2026</span>
-        </div>
-        <div class="flex items-center justify-between gap-3 border-b border-slate-100 p-4">
-          <span class="text-xs text-slate-500">Trích tự động hằng tuần</span>
-          <span class="text-sm font-semibold text-success">500.000 đ / tuần</span>
-        </div>
-        <div class="flex items-center justify-between gap-3 p-4">
-          <span class="text-xs text-slate-500">Quyền rút tiền</span>
-          <span class="text-right text-sm font-semibold text-shb-navy">Chủ gia đình phê duyệt</span>
-        </div>
-      </section>
-
-      <!-- History -->
-      <section aria-labelledby="history-title">
-        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2 id="history-title" class="font-display text-lg font-bold text-shb-navy">Lịch sử hũ quỹ</h2>
-          <div class="flex gap-1 rounded-lg bg-slate-100 p-1">
-            <button type="button" data-filter="all" class="filter-btn rounded-md bg-white px-2.5 py-1.5 text-xs font-semibold text-shb-navy shadow-sm">Tất cả</button>
-            <button type="button" data-filter="in" class="filter-btn rounded-md px-2.5 py-1.5 text-xs font-semibold text-slate-500">Thêm tiền</button>
-            <button type="button" data-filter="out" class="filter-btn rounded-md px-2.5 py-1.5 text-xs font-semibold text-slate-500">Rút ra</button>
-          </div>
-        </div>
-        <div id="jar-history-list" class="overflow-hidden rounded-xl border border-line bg-white shadow-sm">
-          <div class="history-row" data-kind="in">
-            <div class="flex min-w-0 items-center gap-3">
-              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-700"><span class="material-symbols-outlined">add_circle</span></div>
-              <div class="min-w-0"><p class="truncate text-sm font-semibold">Hoàng Nam góp quỹ</p><p class="text-xs text-slate-500">09/12/2026 • Thưởng cuối tháng</p></div>
-            </div>
-            <span class="money shrink-0 text-sm font-bold text-green-700">+2.000.000 đ</span>
-          </div>
-          <div class="history-row" data-kind="in">
-            <div class="flex min-w-0 items-center gap-3">
-              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-700"><span class="material-symbols-outlined">add_circle</span></div>
-              <div class="min-w-0"><p class="truncate text-sm font-semibold">Minh Anh thêm vào hũ</p><p class="text-xs text-slate-500">05/12/2026 • Trích tự động</p></div>
-            </div>
-            <span class="money shrink-0 text-sm font-bold text-green-700">+500.000 đ</span>
-          </div>
-          <div class="history-row" data-kind="out">
-            <div class="flex min-w-0 items-center gap-3">
-              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-red-100 text-shb-red"><span class="material-symbols-outlined">payments</span></div>
-              <div class="min-w-0"><p class="truncate text-sm font-semibold">Rút thanh toán đặt phòng</p><p class="text-xs text-slate-500">01/12/2026 • Minh Anh xác nhận</p></div>
-            </div>
-            <span class="money shrink-0 text-sm font-bold text-shb-red">-1.200.000 đ</span>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Bottom navigation -->
-    <nav aria-label="Điều hướng chính" class="fixed bottom-0 left-0 right-0 z-30 border-t border-line bg-white">
-      <div class="mx-auto grid h-[72px] max-w-[480px] grid-cols-5 items-center px-1">
-        <a href="../home/TrangChu.html" class="bottom-link"><span class="material-symbols-outlined">home</span><span>Trang chủ</span></a>
-        <a href="../family-finance/TaiChinhGiaDinh.html" aria-current="page" class="bottom-link active"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">family_restroom</span><span>Gia đình</span></a>
-        <a href="../step2cash/Step2Cash.html" class="bottom-link"><span class="material-symbols-outlined">directions_walk</span><span>Step2Cash</span></a>
-        <a href="../investplay/InvestPlay.html" class="bottom-link"><span class="material-symbols-outlined">candlestick_chart</span><span>InvestPlay</span></a>
-        <a href="../profile/CaNhanCaiDat.html" class="bottom-link"><span class="material-symbols-outlined">person</span><span>Cá nhân</span></a>
+      <p class="text-xs text-slate-500">Số dư hiện tại</p>
+      <div id="balance" class="font-headline text-3xl font-bold text-light-secondary mt-1">12.500.000 đ</div>
+      <div class="flex justify-between text-xs mt-4 mb-2"><span class="text-slate-500">Tiến độ mục tiêu</span><span id="percent" class="font-bold text-green-700">62,5%</span></div>
+      <div class="h-2.5 rounded-full bg-slate-100 overflow-hidden"><div id="progress" class="progress-bar h-full bg-green-700 rounded-full" style="width:62.5%"></div></div>
+      <div class="flex justify-between text-xs text-slate-500 mt-2"><span>Mục tiêu: <strong id="targetLabel" class="text-light-secondary">20.000.000 đ</strong></span><span>Còn thiếu: <strong id="remaining" class="text-light-secondary">7.500.000 đ</strong></span></div>
+      <div class="grid grid-cols-2 gap-2 mt-5">
+        <button type="button" id="showDeposit" class="py-3 rounded-xl bg-light-secondary text-white text-sm font-semibold flex items-center justify-center gap-2"><span class="material-symbols-outlined">add_circle</span>Thêm vào hũ</button>
+        <button type="button" id="showWithdraw" class="py-3 rounded-xl border border-light-outline-variant bg-white text-light-secondary text-sm font-semibold flex items-center justify-center gap-2"><span class="material-symbols-outlined">payments</span>Rút tiền</button>
       </div>
-    </nav>
-  </div>
+    </section>
 
-  <script>
-    // Dữ liệu demo: chỉ thay đổi trên giao diện, không kết nối tài khoản/ngân hàng thật.
-    let jarBalance = 12500000;
-    const jarGoal = 20000000;
+    <section id="depositPanel" class="rounded-2xl bg-white border border-light-outline-variant p-4 shadow-sm">
+      <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-green-700">savings</span><h3 class="font-headline font-bold text-sm text-light-secondary">Đóng góp vào quỹ</h3></div>
+      <label for="depositAmount" class="block text-xs font-semibold text-slate-600 mb-1.5">Số tiền muốn đóng góp (VNĐ)</label>
+      <input id="depositAmount" type="number" min="1000" step="1000" value="500000" class="w-full rounded-lg border-slate-300 text-sm">
+      <div class="grid grid-cols-3 gap-2 mt-2"><button type="button" class="quick-deposit py-2 rounded-lg bg-slate-100 text-xs font-semibold" data-amount="100000">100.000 đ</button><button type="button" class="quick-deposit py-2 rounded-lg bg-slate-100 text-xs font-semibold" data-amount="500000">500.000 đ</button><button type="button" class="quick-deposit py-2 rounded-lg bg-slate-100 text-xs font-semibold" data-amount="1000000">1 triệu</button></div>
+      <button type="button" id="depositButton" class="w-full mt-3 py-3 rounded-xl bg-shb-red text-white text-sm font-semibold">Xác nhận đóng góp</button>
+    </section>
 
-    const moneyFormat = value => Number(value).toLocaleString('vi-VN') + ' VNĐ';
+    <section id="withdrawPanel" class="hidden rounded-2xl bg-white border border-light-outline-variant p-4 shadow-sm">
+      <div class="flex items-center gap-2 mb-3"><span class="material-symbols-outlined text-shb-red">account_balance_wallet</span><h3 class="font-headline font-bold text-sm text-light-secondary">Rút tiền từ quỹ</h3></div>
+      <label for="withdrawAmount" class="block text-xs font-semibold text-slate-600 mb-1.5">Số tiền muốn rút (VNĐ)</label>
+      <input id="withdrawAmount" type="number" min="1000" step="1000" placeholder="Nhập số tiền" class="w-full rounded-lg border-slate-300 text-sm">
+      <div class="grid grid-cols-3 gap-2 mt-2"><button type="button" class="quick-withdraw py-2 rounded-lg bg-slate-100 text-xs font-semibold" data-rate="0.25">25%</button><button type="button" class="quick-withdraw py-2 rounded-lg bg-slate-100 text-xs font-semibold" data-rate="0.5">50%</button><button type="button" class="quick-withdraw py-2 rounded-lg bg-slate-100 text-xs font-semibold" data-rate="1">Toàn bộ</button></div>
+      <label for="destination" class="block text-xs font-semibold text-slate-600 mt-3 mb-1.5">Tài khoản nhận tiền</label>
+      <select id="destination" class="w-full rounded-lg border-slate-300 text-sm"><option value="Tài khoản SHB •••• 2688">Tài khoản SHB •••• 2688</option><option value="Tài khoản liên kết •••• 9021">Tài khoản liên kết •••• 9021</option></select>
+      <label for="withdrawNote" class="block text-xs font-semibold text-slate-600 mt-3 mb-1.5">Nội dung rút tiền</label>
+      <input id="withdrawNote" type="text" maxlength="100" placeholder="Ví dụ: Thanh toán vé máy bay" class="w-full rounded-lg border-slate-300 text-sm">
+      <button type="button" id="withdrawButton" class="w-full mt-3 py-3 rounded-xl bg-shb-red text-white text-sm font-semibold">Xác nhận rút tiền</button>
+      <p class="text-[11px] text-slate-500 mt-2">Giao dịch chỉ mô phỏng trên bản demo, không chuyển tiền thật.</p>
+    </section>
 
-    function updateJarUI() {
-      const percent = Math.min(100, Math.round((jarBalance / jarGoal) * 1000) / 10);
-      document.getElementById('jar-balance').textContent = moneyFormat(jarBalance);
-      document.getElementById('jar-pct').textContent = percent.toString().replace('.', ',') + '%';
-      document.getElementById('jar-bar').style.width = percent + '%';
-      document.getElementById('jar-goal-label').textContent = 'Mục tiêu: ' + moneyFormat(jarGoal);
-    }
+    <section class="rounded-2xl bg-white border border-light-outline-variant p-4 shadow-sm">
+      <div class="flex items-center justify-between mb-3"><h3 class="font-headline font-bold text-sm text-light-secondary">Thông tin quỹ</h3><span class="material-symbols-outlined text-slate-400">info</span></div>
+      <div class="space-y-3 text-xs">
+        <div class="flex justify-between gap-3"><span class="text-slate-500">Ngày tạo mục tiêu</span><strong>01/01/2027</strong></div>
+        <div class="flex justify-between gap-3"><span class="text-slate-500">Ngày hoàn thành dự kiến</span><strong>30/06/2027</strong></div>
+        <div class="flex justify-between gap-3"><span class="text-slate-500">Khoản đóng góp mặc định</span><strong>500.000 đ</strong></div>
+        <div class="flex justify-between gap-3"><span class="text-slate-500">Thành viên tham gia</span><strong>4 thành viên</strong></div>
+      </div>
+    </section>
 
-    function showFeedback(message, isError = false) {
-      const box = document.getElementById('jar-feedback');
-      box.textContent = message;
-      box.className = 'mt-3 rounded-xl p-3 text-sm ' +
-        (isError ? 'bg-red-50 text-red-800' : 'bg-green-50 text-green-800');
-    }
+    <section class="rounded-2xl bg-white border border-light-outline-variant p-4 shadow-sm">
+      <div class="flex items-center justify-between gap-2 mb-3"><h3 class="font-headline font-bold text-sm text-light-secondary">Lịch sử giao dịch</h3><span class="text-[10px] text-slate-400">Mới nhất trước</span></div>
+      <div class="flex gap-2 mb-3"><button type="button" class="history-filter tab-active text-xs px-3 py-1.5 rounded-full" data-filter="all">Tất cả</button><button type="button" class="history-filter tab-inactive text-xs px-3 py-1.5 rounded-full" data-filter="in">Tiền vào</button><button type="button" class="history-filter tab-inactive text-xs px-3 py-1.5 rounded-full" data-filter="out">Tiền ra</button></div>
+      <div id="historyList" class="flex flex-col divide-y divide-slate-100">
+        <div class="history-item flex items-center justify-between py-3" data-type="in"><div class="flex items-center gap-3"><span class="w-9 h-9 rounded-full bg-green-100 text-green-700 flex items-center justify-center"><span class="material-symbols-outlined">south_west</span></span><div><p class="text-xs font-semibold">Đóng góp quỹ</p><p class="text-[10px] text-slate-500">Thành viên gia đình · 08/12/2026</p></div></div><strong class="text-xs text-green-700">+2.000.000 đ</strong></div>
+        <div class="history-item flex items-center justify-between py-3" data-type="in"><div class="flex items-center gap-3"><span class="w-9 h-9 rounded-full bg-green-100 text-green-700 flex items-center justify-center"><span class="material-symbols-outlined">south_west</span></span><div><p class="text-xs font-semibold">Đóng góp quỹ</p><p class="text-[10px] text-slate-500">Bạn · 01/12/2026</p></div></div><strong class="text-xs text-green-700">+1.500.000 đ</strong></div>
+        <div class="history-item flex items-center justify-between py-3" data-type="in"><div class="flex items-center gap-3"><span class="w-9 h-9 rounded-full bg-green-100 text-green-700 flex items-center justify-center"><span class="material-symbols-outlined">south_west</span></span><div><p class="text-xs font-semibold">Đóng góp quỹ</p><p class="text-[10px] text-slate-500">Thành viên gia đình · 25/11/2026</p></div></div><strong class="text-xs text-green-700">+1.000.000 đ</strong></div>
+      </div>
+      <p id="emptyHistory" class="hidden text-center text-xs text-slate-400 py-5">Không có giao dịch trong mục này.</p>
+    </section>
 
-    function addHistory(kind, title, subtitle, amount) {
-      const row = document.createElement('div');
-      row.className = 'history-row';
-      row.dataset.kind = kind;
+    <p class="text-[11px] text-center text-slate-400 px-4">Đây là giao diện mô phỏng phục vụ trình diễn SHB FAMILY+. Không kết nối tài khoản ngân hàng và không thực hiện giao dịch tiền thật.</p>
+  </main>
 
-      const left = document.createElement('div');
-      left.className = 'flex min-w-0 items-center gap-3';
+  <nav class="fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-light-outline-variant"><div class="max-w-md mx-auto grid grid-cols-5 h-[72px] items-center">
+    <a href="../home/TrangChu.html" class="flex flex-col items-center justify-center gap-1 text-slate-500"><span class="material-symbols-outlined">home</span><span class="text-[10px]">Trang chủ</span></a>
+    <a href="../family-finance/TaiChinhGiaDinh.html" class="flex flex-col items-center justify-center gap-1 text-shb-red"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">family_restroom</span><span class="text-[10px] font-semibold">Gia đình</span></a>
+    <a href="../step2cash/Step2Cash.html" class="flex flex-col items-center justify-center gap-1 text-slate-500"><span class="material-symbols-outlined">directions_walk</span><span class="text-[10px]">Step2Cash</span></a>
+    <a href="../investplay/InvestPlay.html" class="flex flex-col items-center justify-center gap-1 text-slate-500"><span class="material-symbols-outlined">candlestick_chart</span><span class="text-[10px]">InvestPlay</span></a>
+    <a href="../profile/CaNhanCaiDat.html" class="flex flex-col items-center justify-center gap-1 text-slate-500"><span class="material-symbols-outlined">person</span><span class="text-[10px]">Cá nhân</span></a>
+  </div></nav>
+</div>
 
-      const iconWrap = document.createElement('div');
-      iconWrap.className = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-full ' +
-        (kind === 'in' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-shb-red');
-      const icon = document.createElement('span');
-      icon.className = 'material-symbols-outlined';
-      icon.textContent = kind === 'in' ? 'add_circle' : 'payments';
-      iconWrap.appendChild(icon);
+<div id="toast" class="hidden fixed top-4 left-4 right-4 z-50 max-w-md mx-auto rounded-xl bg-slate-900 text-white text-sm px-4 py-3 shadow-lg"></div>
 
-      const details = document.createElement('div');
-      details.className = 'min-w-0';
-      const titleEl = document.createElement('p');
-      titleEl.className = 'truncate text-sm font-semibold';
-      titleEl.textContent = title;
-      const subtitleEl = document.createElement('p');
-      subtitleEl.className = 'text-xs text-slate-500';
-      subtitleEl.textContent = subtitle;
-      details.append(titleEl, subtitleEl);
-      left.append(iconWrap, details);
+<script>
+  const STORAGE_KEY='shbFamilyPlus_danangFund';
+  let balance=12500000,target=20000000;
+  const money=value=>new Intl.NumberFormat('vi-VN').format(value);
+  const today=()=>new Intl.DateTimeFormat('vi-VN').format(new Date());
 
-      const amountEl = document.createElement('span');
-      amountEl.className = 'money shrink-0 text-sm font-bold ' +
-        (kind === 'in' ? 'text-green-700' : 'text-shb-red');
-      amountEl.textContent = (kind === 'in' ? '+' : '-') + Number(amount).toLocaleString('vi-VN') + ' đ';
-
-      row.append(left, amountEl);
-      document.getElementById('jar-history-list').prepend(row);
-      applyHistoryFilter(currentFilter);
-    }
-
-    function applyHistoryFilter(kind) {
-      currentFilter = kind;
-      document.querySelectorAll('.filter-btn').forEach(button => {
-        const active = button.dataset.filter === kind;
-        button.className = 'filter-btn rounded-md px-2.5 py-1.5 text-xs font-semibold ' +
-          (active ? 'bg-white text-shb-navy shadow-sm' : 'text-slate-500');
-      });
-      document.querySelectorAll('.history-row').forEach(row => {
-        row.classList.toggle('hidden', kind !== 'all' && row.dataset.kind !== kind);
-      });
-    }
-
-    let currentFilter = 'all';
-
-    function depositQuick() {
-      const amount = 500000;
-      jarBalance += amount;
-      updateJarUI();
-      addHistory('in', 'Bạn vừa thêm tiền vào hũ', 'Vừa xong • Nạp nhanh', amount);
-      showFeedback('Đã mô phỏng thêm ' + moneyFormat(amount) + ' vào quỹ.');
-    }
-
-    function submitWithdraw() {
-      const amountInput = document.getElementById('withdraw-amount');
-      const amount = Number(amountInput.value);
-      const note = document.getElementById('withdraw-note').value.trim() || 'Rút tiền thanh toán';
-      const destination = document.getElementById('withdraw-dest').value;
-
-      if (!Number.isFinite(amount) || amount <= 0) {
-        showFeedback('Vui lòng nhập số tiền lớn hơn 0.', true);
-        amountInput.focus();
-        return;
+  function readStoredFund(){
+    try{
+      const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+      if(saved&&Number.isFinite(saved.current)&&Number.isFinite(saved.target)){
+        balance=Math.max(0,saved.current);target=Math.max(1,saved.target);
       }
-      if (!Number.isInteger(amount)) {
-        showFeedback('Số tiền cần rút phải là số nguyên.', true);
-        amountInput.focus();
-        return;
-      }
-      if (amount > jarBalance) {
-        showFeedback('Số tiền rút vượt quá số dư hiện có trong hũ.', true);
-        amountInput.focus();
-        return;
-      }
-
-      jarBalance -= amount;
-      updateJarUI();
-      addHistory('out', note, 'Vừa xong • ' + destination, amount);
-      showFeedback('Đã mô phỏng rút ' + moneyFormat(amount) + ' thành công. Đây không phải giao dịch ngân hàng thật.');
-      amountInput.value = '';
-    }
-
-    document.getElementById('deposit-shortcut').addEventListener('click', depositQuick);
-    document.getElementById('withdraw-shortcut').addEventListener('click', () => {
-      document.getElementById('withdraw-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      document.getElementById('withdraw-amount').focus({ preventScroll: true });
+    }catch(error){console.warn('Không đọc được dữ liệu quỹ:',error);}
+  }
+  function saveStoredFund(){
+    try{
+      const old=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');
+      localStorage.setItem(STORAGE_KEY,JSON.stringify({...old,current:balance,target}));
+    }catch(error){console.warn('Không lưu được dữ liệu quỹ:',error);}
+  }
+  function renderBalance(){
+    const percent=target>0?Math.min(balance/target*100,100):0;
+    document.getElementById('balance').textContent=money(balance)+' đ';
+    document.getElementById('targetLabel').textContent=money(target)+' đ';
+    document.getElementById('percent').textContent=Number(percent.toFixed(1)).toLocaleString('vi-VN')+'%';
+    document.getElementById('progress').style.width=percent+'%';
+    document.getElementById('remaining').textContent=money(Math.max(target-balance,0))+' đ';
+    saveStoredFund();
+  }
+  function showToast(message){
+    const toast=document.getElementById('toast');toast.textContent=message;toast.classList.remove('hidden');toast.classList.add('toast');
+    window.setTimeout(()=>toast.classList.add('hidden'),2600);
+  }
+  function addHistory(type,title,amount,description){
+    const row=document.createElement('div');row.className='history-item flex items-center justify-between py-3';row.dataset.type=type;
+    const left=document.createElement('div');left.className='flex items-center gap-3';
+    const iconWrap=document.createElement('span');iconWrap.className=type==='in'?'w-9 h-9 rounded-full bg-green-100 text-green-700 flex items-center justify-center':'w-9 h-9 rounded-full bg-red-100 text-red-700 flex items-center justify-center';
+    const icon=document.createElement('span');icon.className='material-symbols-outlined';icon.textContent=type==='in'?'south_west':'north_east';iconWrap.appendChild(icon);
+    const info=document.createElement('div');const titleEl=document.createElement('p');titleEl.className='text-xs font-semibold';titleEl.textContent=title;
+    const desc=document.createElement('p');desc.className='text-[10px] text-slate-500';desc.textContent=description+' · '+today();info.append(titleEl,desc);left.append(iconWrap,info);
+    const amountEl=document.createElement('strong');amountEl.className=type==='in'?'text-xs text-green-700':'text-xs text-red-700';amountEl.textContent=(type==='in'?'+':'−')+money(amount)+' đ';
+    row.append(left,amountEl);document.getElementById('historyList').prepend(row);applyHistoryFilter(currentFilter);
+  }
+  let currentFilter='all';
+  function applyHistoryFilter(filter){
+    currentFilter=filter;let visible=0;
+    document.querySelectorAll('.history-filter').forEach(btn=>{
+      const active=btn.dataset.filter===filter;btn.className='history-filter text-xs px-3 py-1.5 rounded-full '+(active?'tab-active':'tab-inactive');
     });
-    document.getElementById('confirm-withdraw').addEventListener('click', submitWithdraw);
-    document.getElementById('withdraw-all').addEventListener('click', () => {
-      document.getElementById('withdraw-amount').value = jarBalance;
+    document.querySelectorAll('.history-item').forEach(row=>{
+      const show=filter==='all'||row.dataset.type===filter;row.classList.toggle('hidden',!show);if(show)visible++;
     });
-    document.querySelectorAll('[data-amount]').forEach(button => {
-      button.addEventListener('click', () => {
-        document.getElementById('withdraw-amount').value = button.dataset.amount;
-      });
-    });
-    document.querySelectorAll('.filter-btn').forEach(button => {
-      button.addEventListener('click', () => applyHistoryFilter(button.dataset.filter));
-    });
-
-    updateJarUI();
-  </script>
+    document.getElementById('emptyHistory').classList.toggle('hidden',visible!==0);
+  }
+  document.getElementById('showDeposit').addEventListener('click',()=>{
+    document.getElementById('depositPanel').classList.remove('hidden');document.getElementById('withdrawPanel').classList.add('hidden');
+    document.getElementById('depositPanel').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  document.getElementById('showWithdraw').addEventListener('click',()=>{
+    document.getElementById('withdrawPanel').classList.remove('hidden');document.getElementById('depositPanel').classList.add('hidden');
+    document.getElementById('withdrawPanel').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  document.querySelectorAll('.quick-deposit').forEach(btn=>btn.addEventListener('click',()=>document.getElementById('depositAmount').value=btn.dataset.amount));
+  document.querySelectorAll('.quick-withdraw').forEach(btn=>btn.addEventListener('click',()=>document.getElementById('withdrawAmount').value=Math.floor(balance*Number(btn.dataset.rate))));
+  document.getElementById('depositButton').addEventListener('click',()=>{
+    const amount=Number(document.getElementById('depositAmount').value);
+    if(!Number.isFinite(amount)||amount<1000){showToast('Vui lòng nhập số tiền đóng góp từ 1.000 đ.');return;}
+    balance+=amount;renderBalance();addHistory('in','Đóng góp vào quỹ',amount,'Bạn');showToast('Đã thêm '+money(amount)+' đ vào quỹ demo.');
+  });
+  document.getElementById('withdrawButton').addEventListener('click',()=>{
+    const amount=Number(document.getElementById('withdrawAmount').value);
+    if(!Number.isFinite(amount)||amount<1000){showToast('Vui lòng nhập số tiền rút từ 1.000 đ.');return;}
+    if(amount>balance){showToast('Số tiền rút vượt quá số dư quỹ.');return;}
+    const destination=document.getElementById('destination').value;
+    const note=document.getElementById('withdrawNote').value.trim()||'Rút tiền từ quỹ';
+    if(!confirm('Xác nhận mô phỏng rút '+money(amount)+' đ về '+destination+'?'))return;
+    balance-=amount;renderBalance();addHistory('out',note,amount,destination);document.getElementById('withdrawAmount').value='';document.getElementById('withdrawNote').value='';showToast('Đã mô phỏng rút '+money(amount)+' đ thành công.');
+  });
+  document.querySelectorAll('.history-filter').forEach(btn=>btn.addEventListener('click',()=>applyHistoryFilter(btn.dataset.filter)));
+  readStoredFund();renderBalance();applyHistoryFilter('all');
+</script>
 </body>
 </html>
