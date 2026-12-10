@@ -35,6 +35,12 @@ jobs:
       - name: Build project
         run: npm run build
 
+      # Copy standalone HTML pages into the build output
+      - name: Copy design folder
+        run: |
+          mkdir -p dist/design
+          cp -r design/. dist/design/
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
