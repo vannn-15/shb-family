@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InvestPlay — SHB Family</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5aa140ebc02a1b03===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'shb-red': '#C8102E',
+        'navy': '#0F2547',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#9E001F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C8102E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#0F2547',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5EEFF',
+        'light-on-secondary-container': '#0F2547',
+        'light-tertiary': '#92400E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F2547',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#FFB3B1',
+        'dark-primary': '#FFB3B1',
+        'dark-on-primary': '#680011',
+        'dark-primary-container': '#C8102E',
+        'dark-on-primary-container': '#FFDAD8',
+        'dark-secondary': '#B3C7F1',
+        'dark-on-secondary': '#1C3053',
+        'dark-secondary-container': '#33476B',
+        'dark-on-secondary-container': '#D7E2FF',
+        'dark-tertiary': '#FFB95F',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#8E5900',
+        'dark-on-tertiary-container': '#FFDDB8',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#E2E8F0',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#E2E8F0',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#E2E8F0',
+        'dark-inverse-on-surface': '#0F2547',
+        'dark-inverse-primary': '#BF0229',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col pb-24">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 border-b border-light-outline-variant px-page-margin py-3 flex items-center justify-between gap-3">
+      <div class="flex flex-col">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary">InvestPlay</h1>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Học đầu tư – Vững tương lai</span>
+      </div>
+      <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container">
+        <span class="material-symbols-outlined text-body-sm" aria-hidden="true">science</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">TIỀN ẢO – MÔ PHỎNG</span>
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-4 flex flex-col gap-5">
+
+      <!-- Level & Learning Progress -->
+      <section aria-label="Cấp độ học tập" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-3.5 flex items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container text-light-secondary font-headline text-title-md">Lv.3</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary">Nhà đầu tư Khám phá</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hoàn thành 3/5 bài học cơ bản</span>
+          </div>
+        </div>
+        <button type="button" class="shrink-0 px-3 py-1.5 rounded-md bg-light-secondary text-light-on-secondary font-label text-label-md">
+          <span data-design-text-token="label-md">Học ngay</span>
+        </button>
+      </section>
+
+      <!-- Virtual Portfolio Card -->
+      <section aria-label="Danh mục đầu tư mô phỏng" class="bg-light-secondary text-light-on-secondary rounded-xl p-5 flex flex-col gap-3.5 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-secondary">Danh mục mô phỏng</span>
+          <span class="shrink-0 px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">KHÔNG PHẢI TIỀN THẬT</span>
+        </div>
+
+        <div class="flex items-baseline justify-between gap-2">
+          <p data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-secondary tabular-nums">104.850.000 VNĐ</p>
+          <span class="shrink-0 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums">+4,85%</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-2 border-t border-light-on-secondary/15">
+          <div class="flex flex-col">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-secondary/80">Tiền ảo còn lại</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-secondary tabular-nums">32.400.000 VNĐ</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-secondary/80">Lãi mô phỏng</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-success-container tabular-nums">+4.850.000 VNĐ</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Market Overview -->
+      <section aria-label="Tổng quan thị trường mô phỏng" class="grid grid-cols-2 gap-3">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-3 flex items-center justify-between gap-2">
+          <div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary">VN-INDEX</span>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">1.268,40</p>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-success tabular-nums">+0,82%</span>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-3 flex items-center justify-between gap-2">
+          <div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary">VN30</span>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">1.312,15</p>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-success tabular-nums">+1,05%</span>
+        </div>
+      </section>
+
+      <!-- InvestPlay Quick Feature Links -->
+      <section aria-label="Công cụ InvestPlay" class="grid grid-cols-2 gap-3">
+        <a href="../investplay-compare/SoSanhDauTuTietKiem.html" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-3 flex items-center gap-2.5 hover:bg-light-surface-container-low shadow-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-tertiary-container text-light-on-tertiary-container shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">compare_arrows</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">So sánh Tiết kiệm</span>
+        </a>
+        <a href="../investplay-portfolio/DanhMucDauTu.html" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-3 flex items-center gap-2.5 hover:bg-light-surface-container-low shadow-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-secondary-container text-light-secondary shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">pie_chart</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Danh mục mô phỏng</span>
+        </a>
+      </section>
+
+      <!-- Watchlist & Popular Stocks -->
+      <section aria-label="Cổ phiếu được quan tâm" class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary">Cổ phiếu mô phỏng</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Dữ liệu minh họa</span>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <!-- Stock 1 -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-3.5 flex items-center justify-between gap-3 shadow-sm">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-primary-container/10 text-light-primary-container font-mono text-mono-md">SHB</span>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-light-secondary">Ngân hàng SHB</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ngân hàng</p>
+              </div>
+            </div>
+            <!-- Mini Sparkline -->
+            <svg class="w-12 h-7 shrink-0" viewBox="0 0 60 28" fill="none" aria-hidden="true">
+              <polyline points="2,22 14,18 26,20 38,10 58,6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stroke-success"></polyline>
+            </svg>
+            <div class="text-right shrink-0">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">11.450 đ</p>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-success tabular-nums">+2,2%</span>
+            </div>
+          </article>
+
+          <!-- Stock 2 -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-3.5 flex items-center justify-between gap-3 shadow-sm">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-secondary-container text-light-secondary font-mono text-mono-md">FPT</span>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-light-secondary">Tập đoàn FPT</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Công nghệ</p>
+              </div>
+            </div>
+            <svg class="w-12 h-7 shrink-0" viewBox="0 0 60 28" fill="none" aria-hidden="true">
+              <polyline points="2,20 16,15 28,16 42,8 58,4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stroke-success"></polyline>
+            </svg>
+            <div class="text-right shrink-0">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">138.200 đ</p>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-success tabular-nums">+1,6%</span>
+            </div>
+          </article>
+
+          <!-- Stock 3 -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-3.5 flex items-center justify-between gap-3 shadow-sm">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-tertiary-container text-light-on-tertiary-container font-mono text-mono-md">VNM</span>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-light-secondary">Vinamilk</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tiêu dùng</p>
+              </div>
+            </div>
+            <svg class="w-12 h-7 shrink-0" viewBox="0 0 60 28" fill="none" aria-hidden="true">
+              <polyline points="2,8 16,12 28,11 44,18 58,21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stroke-light-error"></polyline>
+            </svg>
+            <div class="text-right shrink-0">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">67.500 đ</p>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-error tabular-nums">-0,7%</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Learning Missions & Disclaimer -->
+      <section aria-label="Nhiệm vụ học tập" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container text-light-secondary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+          </span>
+          <div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-secondary">Nhiệm vụ: Thực hiện 3 giao dịch</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Đã xong 2/3 • Nhận huy hiệu Nhà đầu tư</p>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-light-outline" aria-hidden="true">chevron_right</span>
+      </section>
+
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-center px-2">
+        InvestPlay là tính năng mô phỏng giáo dục bằng tiền ảo, không phải khuyến nghị đầu tư và không liên kết giao dịch chứng khoán thật.
+      </p>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation (5 items) -->
+    <nav aria-label="Điều hướng chính" class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <div class="max-w-md mx-auto grid grid-cols-5 h-[72px] items-center">
+        <a href="../home/TrangChu.html" class="flex flex-col items-center justify-center gap-1 text-light-on-surface-variant hover:text-light-secondary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Trang chủ</span>
+        </a>
+        <a href="../family-finance/TaiChinhGiaDinh.html" class="flex flex-col items-center justify-center gap-1 text-light-on-surface-variant hover:text-light-secondary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">family_restroom</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Gia đình</span>
+        </a>
+        <a href="../step2cash/Step2Cash.html" class="flex flex-col items-center justify-center gap-1 text-light-on-surface-variant hover:text-light-secondary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">directions_walk</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Step2Cash</span>
+        </a>
+        <a href="../investplay/InvestPlay.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 text-light-primary-container">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">candlestick_chart</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">InvestPlay</span>
+        </a>
+        <a href="../profile/CaNhanCaiDat.html" class="flex flex-col items-center justify-center gap-1 text-light-on-surface-variant hover:text-light-secondary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Cá nhân</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

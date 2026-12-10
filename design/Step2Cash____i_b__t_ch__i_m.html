@@ -1,0 +1,376 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Step2Cash — SHB Family</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5aa140ebc02a1b03===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'shb-red': '#C8102E',
+        'navy': '#0F2547',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#9E001F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C8102E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#0F2547',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E5EEFF',
+        'light-on-secondary-container': '#0F2547',
+        'light-tertiary': '#92400E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FEF3C7',
+        'light-on-tertiary-container': '#78350F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F2547',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#FFB3B1',
+        'dark-primary': '#FFB3B1',
+        'dark-on-primary': '#680011',
+        'dark-primary-container': '#C8102E',
+        'dark-on-primary-container': '#FFDAD8',
+        'dark-secondary': '#B3C7F1',
+        'dark-on-secondary': '#1C3053',
+        'dark-secondary-container': '#33476B',
+        'dark-on-secondary-container': '#D7E2FF',
+        'dark-tertiary': '#FFB95F',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#8E5900',
+        'dark-on-tertiary-container': '#FFDDB8',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#E2E8F0',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#E2E8F0',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#E2E8F0',
+        'dark-inverse-on-surface': '#0F2547',
+        'dark-inverse-primary': '#BF0229',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col pb-24">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 border-b border-light-outline-variant px-page-margin py-3 flex items-center justify-between gap-3">
+      <div class="flex flex-col">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary">Step2Cash</h1>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Đi bộ khỏe – Tích điểm hay</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container">
+          <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">stars</span>
+          <span id="step2point-total" data-design-text-token="label-md" class="font-label text-label-md tabular-nums">18.450 điểm</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-4 flex flex-col gap-5">
+
+      <!-- Health Platform Sync Status -->
+      <section aria-label="Kết nối nền tảng sức khỏe" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-sm">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0"></span>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Apple Health đã kết nối</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Đồng bộ gần nhất: 07:45 hôm nay</span>
+          </div>
+        </div>
+        <button id="sync-btn" type="button" class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-light-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">sync</span>
+          <span data-design-text-token="label-md">Đồng bộ</span>
+        </button>
+      </section>
+
+      <!-- Main Step Progress Ring Card -->
+      <section aria-label="Tiến độ bước chân hôm nay" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4 shadow-sm">
+        <div class="flex items-center justify-between gap-4">
+          <!-- Circular Progress Ring -->
+          <div class="relative w-32 h-32 shrink-0 flex items-center justify-center">
+            <svg class="w-32 h-32 -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="50" fill="none" stroke-width="10" class="stroke-light-surface-container-low"></circle>
+              <circle cx="60" cy="60" r="50" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="117.8" class="stroke-light-primary-container"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-secondary tabular-nums">6.250</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">/ 10.000 bước</span>
+            </div>
+          </div>
+
+          <!-- Walker Illustration + Daily Points -->
+          <div class="flex-1 flex flex-col gap-2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVAfrvI9ecf4qSSmoLz4RiAjq5titxNdpuNlSgMnU2qyl2-Pe7o-hgZ4Nww3-cMixcnIw_jjxaTUDRvbEvRXOf_p382xJ3_UHnuL0JtoBU0Mp_FTDhhLngQfrTv1Bc1cB02cNZiNpw5yGpCMRm_QNV4xhJPeZkzOoaACiHeBdwIzhPIPd_X1kF3sQTEwL8x3RSJOLO8YKY_Tkcny7TfQtFm-RKJ-tUo2G93FRo4Kpt6mnRYd_vtdGwazs" alt="Minh họa đi bộ Step2Cash" class="w-full h-24 object-cover rounded-md border border-light-outline-variant" data-stitch-original-src="df6dd3521a63aa62===../../images/step2cash_walker.jpg">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hoàn thành</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary-container tabular-nums">62,5%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between gap-2">
+          <div class="flex flex-col">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Dự kiến hôm nay (tối đa 300/ngày)</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-warning tabular-nums">+125 Step2Point</span>
+          </div>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="shrink-0 px-4 py-2.5 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-md hover:bg-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Đổi thưởng</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Daily Challenges -->
+      <section aria-label="Thử thách hằng ngày" class="flex flex-col gap-3">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary">Thử thách hằng ngày</h2>
+
+        <!-- Challenge 1: Completed -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-col gap-2.5 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-secondary">Chinh phục 5.000 bước</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">5.000 / 5.000 bước • +100 điểm</p>
+            </div>
+            <button id="claim-5k-btn" type="button" onclick="claimChallenge()" class="shrink-0 px-3.5 py-2 rounded-md bg-success text-on-success font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+              <span data-design-text-token="label-md">Nhận thưởng</span>
+            </button>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+            <div class="h-full rounded-full bg-success" style="width: 100%;"></div>
+          </div>
+        </article>
+
+        <!-- Challenge 2: In Progress -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-col gap-2.5 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-secondary">Mục tiêu 10.000 bước</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Còn 3.750 bước nữa • +150 điểm</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md tabular-nums">62,5%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+            <div class="h-full rounded-full bg-warning" style="width: 62.5%;"></div>
+          </div>
+        </article>
+
+        <!-- Challenge 3: 7-day Streak -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-col gap-2.5 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-secondary">Duy trì đi bộ 7 ngày liên tiếp</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">5 / 7 ngày • Thưởng +500 điểm</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-md tabular-nums">5/7 ngày</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+            <div class="h-full rounded-full bg-light-secondary" style="width: 71.4%;"></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Weekly Activity Chart -->
+      <section aria-label="Thống kê hoạt động tuần" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-col gap-4 shadow-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary">Thống kê tuần</h2>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary tabular-nums">48.320 bước</span>
+        </div>
+
+        <div class="grid grid-cols-7 gap-2 items-end h-28 pt-2">
+          <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+            <div class="w-full rounded-t-sm bg-light-secondary-container" style="height: 60%;"></div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">T2</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+            <div class="w-full rounded-t-sm bg-light-secondary-container" style="height: 82%;"></div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">T3</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+            <div class="w-full rounded-t-sm bg-light-secondary" style="height: 100%;"></div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">T4</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+            <div class="w-full rounded-t-sm bg-light-secondary-container" style="height: 75%;"></div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">T5</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+            <div class="w-full rounded-t-sm bg-light-secondary-container" style="height: 68%;"></div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">T6</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+            <div class="w-full rounded-t-sm bg-light-primary-container" style="height: 62%;"></div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary-container">T7</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+            <div class="w-full rounded-t-sm bg-light-surface-container-low" style="height: 12%;"></div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline">CN</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-2 border-t border-light-outline-variant">
+          <div class="flex flex-col">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ngày vận động nhất</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary tabular-nums">Thứ 4 (10.420 bước)</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Chuỗi liên tiếp</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary tabular-nums">5 ngày đạt mục tiêu</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Transparency Note -->
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-center px-2">
+        Chỉ ghi nhận bước chân hợp lệ từ Apple Health/Google Fit, giới hạn tối đa 300 Step2Point/ngày để đảm bảo công bằng.
+      </p>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation (5 items) -->
+    <nav aria-label="Điều hướng chính" class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <div class="max-w-md mx-auto grid grid-cols-5 h-[72px] items-center">
+        <a href="../home/TrangChu.html" class="flex flex-col items-center justify-center gap-1 text-light-on-surface-variant hover:text-light-secondary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Trang chủ</span>
+        </a>
+        <a href="../family-finance/TaiChinhGiaDinh.html" class="flex flex-col items-center justify-center gap-1 text-light-on-surface-variant hover:text-light-secondary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">family_restroom</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Gia đình</span>
+        </a>
+        <a href="../step2cash/Step2Cash.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 text-light-primary-container">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_walk</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Step2Cash</span>
+        </a>
+        <a href="../investplay/InvestPlay.html" class="flex flex-col items-center justify-center gap-1 text-light-on-surface-variant hover:text-light-secondary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">candlestick_chart</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">InvestPlay</span>
+        </a>
+        <a href="../profile/CaNhanCaiDat.html" class="flex flex-col items-center justify-center gap-1 text-light-on-surface-variant hover:text-light-secondary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Cá nhân</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    function claimChallenge() {
+      var btn = document.getElementById('claim-5k-btn');
+      var total = document.getElementById('step2point-total');
+      if (btn && !btn.disabled) {
+        btn.disabled = true;
+        btn.textContent = 'Đã nhận +100';
+        btn.classList.remove('bg-success');
+        btn.classList.add('bg-light-surface-container-low', 'text-light-on-surface-variant');
+        if (total) total.textContent = '18.550 điểm';
+      }
+    }
+  </script>
+
+
+</body></html>
